@@ -659,7 +659,7 @@ private fun LineTimesCard(line: TransitLine, stop: TransitStop, onOpenLine: () -
             HorizontalDivider()
             line.services.forEach { service ->
                 val column = Departures.stopTime(service, stop.id)
-                if (column != null && column.times.isNotEmpty()) {
+                if (column != null && column.times.isNotEmpty() && (ESTIMATED_TIMES_ENABLED || !column.estimated)) {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             LineChip(stringResource(service.dayType.labelRes))
@@ -865,14 +865,18 @@ private fun ServiceCard(service: TransitService, vm: TransitViewModel) {
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.weight(1f),
                         )
-                        if (st.estimated) EstimatedChip() else OfficialChip()
+                        if (ESTIMATED_TIMES_ENABLED || !st.estimated) {
+                            if (st.estimated) EstimatedChip() else OfficialChip()
+                        }
                     }
-                    Text(
-                        st.times.joinToString(" · "),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    )
+                    if (ESTIMATED_TIMES_ENABLED || !st.estimated) {
+                        Text(
+                            st.times.joinToString(" · "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        )
+                    }
                 }
             }
         }

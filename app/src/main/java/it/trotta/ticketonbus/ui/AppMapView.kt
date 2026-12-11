@@ -61,6 +61,14 @@ enum class MapProvider(val label: String) {
  */
 internal const val MAPS_FEATURE_ENABLED = false
 
+/**
+ * Passage times marked "estimated" (Fiumicino's per-stop times, computed from the terminus
+ * departure and the distance along the route) have proved too far off from the real ones, so
+ * they are hidden from the UI. Official times - terminus departures and Campobasso's published
+ * per-stop times - are unaffected. Nothing is deleted: flip this to true to show them again.
+ */
+internal const val ESTIMATED_TIMES_ENABLED = false
+
 val activeMapProvider: MapProvider
     get() = if (BuildConfig.MAPS_API_KEY.isNotBlank()) MapProvider.GOOGLE else MapProvider.OPENSTREETMAP
 

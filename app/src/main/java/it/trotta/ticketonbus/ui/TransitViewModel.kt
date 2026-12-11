@@ -139,7 +139,11 @@ class TransitViewModel(app: Application) : AndroidViewModel(app) {
     fun departures(stopId: String?, limit: Int = 8): List<Departure> {
         val net = network ?: return emptyList()
         val id = stopId ?: return emptyList()
-        return Departures.upcoming(net, id, _state.value.now, limit)
+        if (ESTIMATED_TIMES_ENABLED) return Departures.upcoming(net, id, _state.value.now, limit)
+        // fetch everything, drop the estimated ones, then apply the limit
+        return Departures.upcoming(net, id, _state.value.now, Int.MAX_VALUE)
+            .filterNot { it.estimated }
+            .take(limit)
     }
 
     private fun push() {
