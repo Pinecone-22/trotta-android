@@ -662,7 +662,7 @@ private fun LineTimesCard(line: TransitLine, stop: TransitStop, onOpenLine: () -
                 if (column != null && column.times.isNotEmpty() && (ESTIMATED_TIMES_ENABLED || !column.estimated)) {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            LineChip(stringResource(service.dayType.labelRes))
+                            service.runsOn.forEach { LineChip(stringResource(it.labelRes)) }
                             LineChip(stringResource(service.season.labelRes))
                             if (column.estimated) EstimatedChip() else OfficialChip()
                         }
@@ -719,7 +719,7 @@ private fun LinesScreen(state: TransitUiState, vm: TransitViewModel) {
 @Composable
 private fun LineSummaryCard(line: TransitLine, onClick: () -> Unit) {
     val runs = line.services.sumOf { it.departures }
-    val days = line.services.map { it.dayType }.distinct()
+    val days = line.services.flatMap { it.runsOn }.distinct()
     val seasons = line.services.map { it.season }.distinct()
     val first = line.services.firstOrNull()
     Card(modifier = Modifier
@@ -830,7 +830,7 @@ private fun ServiceCard(service: TransitService, vm: TransitViewModel) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                LineChip(stringResource(service.dayType.labelRes))
+                service.runsOn.forEach { LineChip(stringResource(it.labelRes)) }
                 LineChip(stringResource(service.season.labelRes))
                 Text(
                     pluralStringResource(R.plurals.n_runs, service.departures, service.departures),

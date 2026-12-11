@@ -146,6 +146,7 @@
     <string name="tenant_fiumicino">TPL Fiumicino</string>
     <string name="tenant_campobasso">TPL Campobasso</string>
     <string name="day_feriale">Zile lucrătoare</string>
+    <string name="day_sabato">Sâmbăta</string>
     <string name="day_festivo">Duminici și sărbători</string>
     <string name="day_scolastico">Zile școlare</string>
     <string name="season_annual">Tot anul</string>

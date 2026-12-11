@@ -1,5 +1,6 @@
 package it.trotta.ticketonbus.data
 
+import it.trotta.ticketonbus.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.FormBody
@@ -39,7 +40,10 @@ class TrottaApi(private val session: SessionStore) {
             val html = post(engineUrl(tenant), pageUrl(tenant), fields)
 
             val account = TrottaHtml.account(html)
-                ?: throw TrottaException(TrottaHtml.loginError(html) ?: "Accesso non riuscito.")
+                ?: throw (
+                    TrottaHtml.loginError(html)?.let { TrottaException(it) }
+                        ?: TrottaException("Accesso non riuscito.", R.string.msg_login_failed)
+                    )
             session.lastEmail = email
             account
         }
@@ -66,16 +70,21 @@ class TrottaApi(private val session: SessionStore) {
         val fields = formFields("acquista") + listOf("num_ticket" to count.toString())
         val html = post(engineUrl(tenant), pageUrl(tenant, "area_ticket"), fields)
         TrottaHtml.payments(html).firstOrNull()
-            ?: throw TrottaException("Prenotazione non riuscita.")
+            ?: throw TrottaException("Prenotazione non riuscita.", R.string.msg_reservation_failed)
     }
 
     suspend fun activate(tenant: Tenant, ticket: Ticket, busNumber: String): Ticket? =
         withContext(Dispatchers.IO) {
-            val rowId = ticket.rowId ?: throw TrottaException("Ticket non attivabile.")
-            val guid = ticket.guid ?: throw TrottaException("Ticket non attivabile.")
+            val rowId = ticket.rowId
+                ?: throw TrottaException("Ticket non attivabile.", R.string.msg_ticket_not_activatable)
+            val guid = ticket.guid
+                ?: throw TrottaException("Ticket non attivabile.", R.string.msg_ticket_not_activatable)
             val bus = busNumber.trim()
             if (!BUS_NUMBER.matches(bus)) {
-                throw TrottaException("Inserisci il numero del bus: solo cifre, da 1 a 4.")
+                throw TrottaException(
+                    "Inserisci il numero del bus: solo cifre, da 1 a 4.",
+                    R.string.msg_vehicle_code_invalid,
+                )
             }
 
             val fields = formFields("attiva") + listOf(
@@ -92,7 +101,10 @@ class TrottaApi(private val session: SessionStore) {
             refreshed.firstOrNull { it.guid == guid }
                 ?: history(tenant).firstOrNull { it.guid == guid }
                 ?: if (TrottaHtml.activationConfirmed(html)) null
-                else throw TrottaException("Attivazione non confermata dal server. Riprova.")
+                else throw TrottaException(
+                    "Attivazione non confermata dal server. Riprova.",
+                    R.string.msg_activation_unconfirmed,
+                )
         }
 
     suspend fun logout(tenant: Tenant) = withContext(Dispatchers.IO) {
@@ -133,7 +145,10 @@ class TrottaApi(private val session: SessionStore) {
     private fun execute(request: Request): String = client.newCall(request).execute().use { response ->
         val body = response.body?.string().orEmpty()
         if (!response.isSuccessful) {
-            throw TrottaException("Errore HTTP ${response.code} da ${request.url.encodedPath}")
+            throw TrottaException(
+                "Errore HTTP ${response.code} da ${request.url.encodedPath}",
+                R.string.msg_network_error,
+            )
         }
         body
     }

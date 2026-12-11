@@ -28,6 +28,7 @@ data class StopTime(
 
 enum class DayType {
     FERIALE,
+    SABATO,
     FESTIVO,
     SCOLASTICO;
 
@@ -35,12 +36,14 @@ enum class DayType {
     val labelRes: Int
         get() = when (this) {
             FERIALE -> R.string.day_feriale
+            SABATO -> R.string.day_sabato
             FESTIVO -> R.string.day_festivo
             SCOLASTICO -> R.string.day_scolastico
         }
 
     companion object {
         fun from(raw: String?): DayType = when (raw?.lowercase()) {
+            "sabato" -> SABATO
             "festivo" -> FESTIVO
             "scolastico" -> SCOLASTICO
             else -> FERIALE
@@ -57,8 +60,13 @@ data class TransitService(
     val season: Season = Season.ANNUALE,
     val heading: String,
     val stops: List<StopTime>,
+    /** Extra days this timetable also runs on, when it is shared (e.g. weekdays and Saturdays). */
+    val days: Set<DayType> = emptySet(),
 ) {
     val departures: Int get() = stops.maxOfOrNull { it.times.size } ?: 0
+
+    /** Every kind of day this timetable applies to; [dayType] alone unless [days] says more. */
+    val runsOn: Set<DayType> get() = days.ifEmpty { setOf(dayType) }
 }
 
 enum class Season {
@@ -112,7 +120,16 @@ data class TransitNetwork(
     val hoursNote: String,
     val stops: List<TransitStop>,
     val lines: List<TransitLine>,
-)
+) {
+    /**
+     * Whether the operator publishes separate Saturday timetables for this network. Where it does
+     * (Fiumicino), a Saturday uses them and the weekday ones no longer apply; where it does not,
+     * a Saturday is an ordinary weekday as far as the data goes.
+     */
+    val hasSaturdayService: Boolean by lazy {
+        lines.any { line -> line.services.any { DayType.SABATO in it.runsOn } }
+    }
+}
 
 data class TransitDataset(
     val schemaVersion: Int,

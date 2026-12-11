@@ -427,6 +427,7 @@ S.update({
     "tenant_fiumicino": ("TPL Fiumicino",) * 6,
     "tenant_campobasso": ("TPL Campobasso",) * 6,
     "day_feriale": ("Weekdays", "Feriali", "Laborables", "Jours ouvrables", "Werktags", "Zile lucrătoare"),
+    "day_sabato": ("Saturdays", "Sabato", "Sábados", "Samedis", "Samstags", "Sâmbăta"),
     "day_festivo": ("Sundays and holidays", "Festivi", "Domingos y festivos", "Dimanches et fêtes",
                     "Sonntage und Feiertage", "Duminici și sărbători"),
     "day_scolastico": ("School days", "Scolastico", "Días lectivos", "Jours scolaires", "Schultage",

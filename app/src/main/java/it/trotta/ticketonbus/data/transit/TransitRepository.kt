@@ -40,6 +40,7 @@ class TransitRepository(private val assets: AssetManager) {
                             dayType = DayType.from(svc.optString("dayType")),
                             season = Season.from(svc.optString("season")),
                             heading = svc.optString("heading"),
+                            days = svc.optJSONArray("days").stringList().map { DayType.from(it) }.toSet(),
                             stops = svc.optJSONArray("stops").objectList().map { st ->
                                 StopTime(
                                     stopId = st.optString("stopId"),

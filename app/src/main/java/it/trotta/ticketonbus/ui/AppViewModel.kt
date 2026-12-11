@@ -246,7 +246,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun consumeAlert() = _state.update { it.copy(message = null, error = null) }
 
     private fun describe(e: Throwable): UiMessage = when (e) {
-        is TrottaException, is IllegalArgumentException ->
+        is TrottaException -> e.messageRes?.let { UiMessage.Res(it) }
+            ?: e.message?.takeIf { it.isNotBlank() }?.let(UiMessage::Raw) ?: networkFailure()
+        is IllegalArgumentException ->
             e.message?.takeIf { it.isNotBlank() }?.let(UiMessage::Raw) ?: networkFailure()
         else -> networkFailure()
     }

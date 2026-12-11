@@ -146,6 +146,7 @@
     <string name="tenant_fiumicino">TPL Fiumicino</string>
     <string name="tenant_campobasso">TPL Campobasso</string>
     <string name="day_feriale">Weekdays</string>
+    <string name="day_sabato">Saturdays</string>
     <string name="day_festivo">Sundays and holidays</string>
     <string name="day_scolastico">School days</string>
     <string name="season_annual">All year</string>

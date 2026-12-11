@@ -93,4 +93,8 @@ data class CartItem(
     val payment: PaymentHandoff?,
 )
 
-class TrottaException(message: String) : Exception(message)
+/**
+ * [message] is the fallback text; when [messageRes] is set the UI shows that translated string
+ * instead. Text that comes from the operator's site is passed through as-is, in Italian.
+ */
+class TrottaException(message: String, @StringRes val messageRes: Int? = null) : Exception(message)

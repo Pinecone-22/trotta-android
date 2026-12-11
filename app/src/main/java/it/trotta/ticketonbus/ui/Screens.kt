@@ -209,7 +209,8 @@ private fun BottomNav(current: Screen, loggedIn: Boolean, onSelect: (Screen) -> 
 @Composable
 private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> Unit) {
     var email by rememberSaveable { mutableStateOf(state.lastEmail.orEmpty()) }
-    var password by rememberSaveable { mutableStateOf("") }
+    // deliberately not rememberSaveable: saved state can outlive the screen, a password must not
+    var password by remember { mutableStateOf("") }
     var revealPassword by rememberSaveable { mutableStateOf(false) }
     var tenant by rememberSaveable { mutableStateOf(state.tenant.name) }
 

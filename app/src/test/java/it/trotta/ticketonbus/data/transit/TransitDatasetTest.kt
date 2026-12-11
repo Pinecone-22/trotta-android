@@ -25,7 +25,7 @@ class TransitDatasetTest {
     @Test
     fun `bundled dataset parses into both networks`() {
         val data = dataset()
-        assertEquals(2, data.schemaVersion)
+        assertEquals(3, data.schemaVersion)
         assertEquals(setOf("campobasso", "fiumicino"), data.networks.map { it.id }.toSet())
         assertTrue(data.attribution.contains("OpenStreetMap"))
     }
@@ -175,6 +175,56 @@ class TransitDatasetTest {
         assertTrue(next.isNotEmpty())
         assertEquals(1, next.first().dayOffset)
         assertEquals("06:00", next.first().time)
+    }
+
+    private fun saturdayNetwork(): TransitNetwork {
+        fun svc(id: String, type: DayType, time: String, days: Set<DayType> = emptySet()) = TransitService(
+            id = id, lineId = "1", lineName = "Linea 1", description = "", dayType = type,
+            heading = "", days = days,
+            stops = listOf(StopTime("a", "Stop a", listOf(time)), StopTime("b", "Stop b", listOf(time))),
+        )
+        val line = TransitLine(
+            "1", "Linea 1", "", true, listOf(DayType.FERIALE, DayType.SABATO, DayType.FESTIVO),
+            listOf(
+                svc("w", DayType.FERIALE, "07:00"),
+                svc("sat", DayType.SABATO, "08:00"),
+                svc("both", DayType.FERIALE, "09:00", setOf(DayType.FERIALE, DayType.SABATO)),
+                svc("sun", DayType.FESTIVO, "10:00"),
+            ),
+            "test",
+        )
+        return TransitNetwork("test", "Test", "op", "", "", emptyList(), listOf(line))
+    }
+
+    @Test
+    fun `a saturday uses the saturday timetables and a weekday does not`() {
+        val net = saturdayNetwork()
+        assertTrue(net.hasSaturdayService)
+        val saturday = Departures.upcoming(net, "a", LocalDateTime.of(2026, 9, 19, 0, 0), 10)
+        assertEquals(listOf("08:00", "09:00"), saturday.filter { it.dayOffset == 0 }.map { it.time })
+        val monday = Departures.upcoming(net, "a", LocalDateTime.of(2026, 9, 21, 0, 0), 10)
+        assertEquals(listOf("07:00", "09:00"), monday.filter { it.dayOffset == 0 }.map { it.time })
+    }
+
+    @Test
+    fun `where there are no saturday timetables a saturday is a weekday`() {
+        val net = syntheticNetwork()
+        assertFalse(net.hasSaturdayService)
+        val saturday = Departures.upcoming(net, "a", LocalDateTime.of(2026, 9, 19, 0, 0), 10)
+        assertEquals(DayType.FERIALE, saturday.first().dayType)
+    }
+
+    @Test
+    fun `fiumicino saturday timetables match the official page`() {
+        val fco = dataset().networks.first { it.id == "fiumicino" }
+        assertTrue(fco.hasSaturdayService)
+        // linea 13, winter: 11 runs Mon-Fri and 12 on Saturday, per the operator's line page
+        val winter = fco.lines.first { it.id == "13" }.services.filter { it.season == Season.INVERNALE }
+        val weekday = winter.filter { DayType.FERIALE in it.runsOn }
+        val saturday = winter.filter { DayType.SABATO in it.runsOn }
+        assertEquals(listOf(11), weekday.map { it.stops.first().times.size })
+        assertEquals(listOf(12), saturday.map { it.stops.first().times.size })
+        assertTrue(weekday.none { DayType.SABATO in it.runsOn })
     }
 
     @Test

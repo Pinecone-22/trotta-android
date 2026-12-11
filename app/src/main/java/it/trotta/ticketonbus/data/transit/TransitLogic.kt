@@ -73,8 +73,16 @@ object Departures {
     fun isHoliday(date: LocalDate): Boolean =
         date.dayOfWeek == DayOfWeek.SUNDAY || MonthDay.from(date) in FIXED_HOLIDAYS || date == easterMonday(date.year)
 
-    fun dayTypesFor(date: LocalDate): Set<DayType> =
-        if (isHoliday(date)) setOf(DayType.FESTIVO) else setOf(DayType.FERIALE, DayType.SCOLASTICO)
+    /**
+     * Which timetables apply on [date]. A Saturday that is not a holiday uses the Saturday
+     * timetables when the network has them ([saturdayService]); otherwise it is treated as a
+     * weekday, as before.
+     */
+    fun dayTypesFor(date: LocalDate, saturdayService: Boolean = false): Set<DayType> = when {
+        isHoliday(date) -> setOf(DayType.FESTIVO)
+        saturdayService && date.dayOfWeek == DayOfWeek.SATURDAY -> setOf(DayType.SABATO)
+        else -> setOf(DayType.FERIALE, DayType.SCOLASTICO)
+    }
 
     fun upcoming(
         network: TransitNetwork,
@@ -87,11 +95,11 @@ object Departures {
         // offset -1 picks up yesterday's late runs, which the timetables write as 24:xx..29:xx
         for (offset in -1..1) {
             val day = now.toLocalDate().plusDays(offset.toLong())
-            val types = dayTypesFor(day)
+            val types = dayTypesFor(day, network.hasSaturdayService)
             val season = Season.current(day)
             network.lines.forEach { line ->
                 line.services
-                    .filter { it.dayType in types && (it.season == Season.ANNUALE || it.season == season) }
+                    .filter { svc -> svc.runsOn.any { it in types } && (svc.season == Season.ANNUALE || svc.season == season) }
                     .forEach { svc ->
                         val at = svc.stops.firstOrNull { it.stopId == stopId } ?: return@forEach
                         val isTerminus = svc.stops.firstOrNull()?.stopId == stopId
