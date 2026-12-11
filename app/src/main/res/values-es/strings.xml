@@ -180,18 +180,22 @@
     <string name="action_check_live_times">Consulta el horario real en Google Maps</string>
     <plurals name="n_tickets">
         <item quantity="one">%1$d billete</item>
+        <item quantity="many">%1$d billetes</item>
         <item quantity="other">%1$d billetes</item>
     </plurals>
     <plurals name="n_stops">
         <item quantity="one">%1$d parada</item>
+        <item quantity="many">%1$d paradas</item>
         <item quantity="other">%1$d paradas</item>
     </plurals>
     <plurals name="n_runs">
         <item quantity="one">%1$d servicio</item>
+        <item quantity="many">%1$d servicios</item>
         <item quantity="other">%1$d servicios</item>
     </plurals>
     <plurals name="walk_minutes">
         <item quantity="one">%1$d min a pie</item>
+        <item quantity="many">%1$d min a pie</item>
         <item quantity="other">%1$d min a pie</item>
     </plurals>
 </resources>

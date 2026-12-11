@@ -103,7 +103,8 @@ fun TicketOnBusApp(
         }
     }
 
-    val showNav = state.screen in setOf(Screen.HOME, Screen.WALLET, Screen.TRANSIT, Screen.INFO)
+    // until the saved session has been checked, the screen is still the LOGIN placeholder
+    val showNav = state.loaded && state.screen in setOf(Screen.HOME, Screen.WALLET, Screen.TRANSIT, Screen.INFO)
 
     // the transit section installs its own handler, which has priority while it is shown
     val home = if (state.account != null) Screen.HOME else Screen.LOGIN
@@ -137,14 +138,18 @@ fun TicketOnBusApp(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
+            // while the session is being restored show nothing but the busy overlay, instead of
+            // flashing the login form at someone who is about to land on their home screen
+            val visibleScreen = if (state.loaded) state.screen else null
             AnimatedContent(
-                targetState = state.screen,
+                targetState = visibleScreen,
                 transitionSpec = {
                     (fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 16 })
                         .togetherWith(fadeOut(tween(120)))
                 },
                 label = "screen",
             ) { screen ->
+                if (screen == null) return@AnimatedContent
                 when (screen) {
                     Screen.LOGIN -> LoginScreen(state, vm, onOpenUrl)
                     Screen.HOME -> HomeScreen(state, vm, onOpenUrl)

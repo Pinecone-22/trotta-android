@@ -9,10 +9,10 @@
         android:pathData="M30,34 h48 a4,4 0 0 1 4,4 v30 a4,4 0 0 1 -4,4 h-48 a4,4 0 0 1 -4,-4 v-30 a4,4 0 0 1 4,-4 z" />
 
     <path
-        android:fillColor="#0B4F8A"
+        android:fillColor="#DE0000"
         android:pathData="M32,40 h20 v12 h-20 z" />
     <path
-        android:fillColor="#0B4F8A"
+        android:fillColor="#DE0000"
         android:pathData="M56,40 h20 v12 h-20 z" />
 
     <path

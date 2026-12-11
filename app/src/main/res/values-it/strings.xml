@@ -180,18 +180,22 @@
     <string name="action_check_live_times">Controlla l\'orario reale su Google Maps</string>
     <plurals name="n_tickets">
         <item quantity="one">%1$d ticket</item>
+        <item quantity="many">%1$d ticket</item>
         <item quantity="other">%1$d ticket</item>
     </plurals>
     <plurals name="n_stops">
         <item quantity="one">%1$d fermata</item>
+        <item quantity="many">%1$d fermate</item>
         <item quantity="other">%1$d fermate</item>
     </plurals>
     <plurals name="n_runs">
         <item quantity="one">%1$d corsa</item>
+        <item quantity="many">%1$d corse</item>
         <item quantity="other">%1$d corse</item>
     </plurals>
     <plurals name="walk_minutes">
         <item quantity="one">%1$d min a piedi</item>
+        <item quantity="many">%1$d min a piedi</item>
         <item quantity="other">%1$d min a piedi</item>
     </plurals>
 </resources>

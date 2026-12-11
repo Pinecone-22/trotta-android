@@ -14,6 +14,10 @@ import kotlin.coroutines.resume
 
 class LocationProvider(private val context: Context) {
 
+    private fun hasFinePermission(): Boolean =
+        ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+
     fun hasPermission(): Boolean =
         ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED ||
@@ -41,17 +45,25 @@ class LocationProvider(private val context: Context) {
                     @Deprecated("Deprecated in Java")
                     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
                 }
-                val providers = buildList {
-                    if (manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) add(LocationManager.GPS_PROVIDER)
-                    if (manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) add(LocationManager.NETWORK_PROVIDER)
+                // GPS needs the fine permission; with approximate-only access requesting it throws,
+                // so register every provider on its own and only give up if none was accepted
+                val wanted = buildList {
+                    if (hasFinePermission()) add(LocationManager.GPS_PROVIDER)
+                    add(LocationManager.NETWORK_PROVIDER)
                 }
-                if (providers.isEmpty()) {
+                val registered = wanted.count { provider ->
+                    runCatching {
+                        manager.isProviderEnabled(provider) &&
+                            run {
+                                manager.requestLocationUpdates(provider, 0L, 0f, listener, Looper.getMainLooper())
+                                true
+                            }
+                    }.getOrDefault(false)
+                }
+                if (registered == 0) {
                     cont.resume(null)
                     return@suspendCancellableCoroutine
                 }
-                runCatching {
-                    providers.forEach { manager.requestLocationUpdates(it, 0L, 0f, listener, Looper.getMainLooper()) }
-                }.onFailure { cont.resume(null) }
                 cont.invokeOnCancellation { runCatching { manager.removeUpdates(listener) } }
             }
         }

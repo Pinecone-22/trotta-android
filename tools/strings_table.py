@@ -565,6 +565,7 @@ P = {
 }
 
 LANGS = ["", "-it", "-es", "-fr", "-de", "-ro"]
+MANY_LANGS = {"-it", "-es", "-fr"}
 
 def esc(text):
     text = text.replace("'", "\\'")
@@ -586,6 +587,9 @@ def main():
                 lines.append(f'        <item quantity="few">{esc(forms[1])}</item>')
                 lines.append(f'        <item quantity="other">{esc(forms[2])}</item>')
             else:
+                if suffix in MANY_LANGS:
+                    # these languages require "many" (for large round numbers) as well
+                    lines.append(f'        <item quantity="many">{esc(forms[1])}</item>')
                 lines.append(f'        <item quantity="other">{esc(forms[1])}</item>')
             lines.append("    </plurals>")
         lines.append("</resources>")

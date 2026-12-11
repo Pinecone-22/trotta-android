@@ -242,7 +242,7 @@ private fun OsmdroidMapView(
                         snippet = pin.snippet
                         setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         if (pin.isUser) {
-                            icon = map.context.getDrawable(android.R.drawable.ic_menu_mylocation)
+                            icon = androidx.core.content.ContextCompat.getDrawable(map.context, android.R.drawable.ic_menu_mylocation)
                         }
                         setOnMarkerClickListener { _, _ ->
                             click(pin)

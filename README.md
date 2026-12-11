@@ -9,10 +9,18 @@ Questa applicazione non è ufficiale e non ha alcun rapporto con Trotta Bus Serv
 - Elenco fermate con ricerca per nome o per linea, ordinamento per distanza quando la posizione è disponibile e fermate preferite salvate sul dispositivo.
 - Scheda fermata con i prossimi passaggi divisi tra oggi e domani, il tempo mancante, gli orari per linea e la mappa.
 - Elenco linee con numero di corse, giorni di servizio e stagione (invernale o estiva), più una scheda per linea con tutte le fermate e i relativi orari.
-- Mappa con le fermate della rete e, selezionando una linea, il suo percorso.
-- Distanza e indicazioni a piedi verso una fermata, con apertura di Google Maps.
+- Mappa con le fermate della rete e, selezionando una linea, il suo percorso, più distanza e indicazioni a piedi verso una fermata. **Al momento nascosta**: vedi "Funzioni nascoste".
 - Biglietti: prenotazione, pagamento sulla pagina Nexi del gestore, borsellino, storico e validazione a bordo tramite il codice vettura.
 - Accesso con Google facoltativo, usato solo per indicare chi sta usando l'app sul dispositivo.
+
+## Funzioni nascoste
+
+Due interruttori in `app/src/main/java/it/trotta/ticketonbus/ui/AppMapView.kt` nascondono funzioni il cui codice resta nel progetto:
+
+- `MAPS_FEATURE_ENABLED` (false): mappe (OpenStreetMap o Google Maps), indicazioni a piedi e il collegamento a Google Maps. Le coordinate attuali delle fermate vengono da OpenStreetMap o sono interpolate, non sono quelle ufficiali del gestore.
+- `ESTIMATED_TIMES_ENABLED` (false): gli orari di passaggio stimati di Fiumicino, risultati troppo lontani da quelli reali. Restano visibili gli orari ufficiali: le partenze dal capolinea e gli orari per fermata di Campobasso.
+
+Per riattivarle basta portare il valore a `true`.
 
 ## Dati su fermate e linee
 
@@ -26,6 +34,8 @@ Il file `app/src/main/assets/transit.json` è incluso nell'APK e non richiede co
 Le fermate, l'ordine delle fermate, i giorni di servizio e gli orari di partenza provengono dalle pagine ufficiali delle linee invernali ed estive e dai PDF pubblicati dal gestore. Le coordinate delle fermate vengono da OpenStreetMap; quando un nome non è geolocalizzabile la posizione è interpolata lungo il percorso tra le fermate vicine e la fermata è segnalata come approssimativa.
 
 ### Orari pubblicati e orari stimati
+
+(Gli orari stimati sono attualmente nascosti, vedi "Funzioni nascoste".)
 
 Campobasso ha gli orari per singola fermata, ricavati dal PDF ufficiale del piano di bacino invernale. Per le corse estive esiste solo l'orario di partenza dal capolinea.
 

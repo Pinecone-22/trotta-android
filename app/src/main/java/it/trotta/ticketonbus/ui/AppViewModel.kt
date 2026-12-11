@@ -65,9 +65,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun restoreSession() = viewModelScope.launch {
         val tenant = session.tenant
         _state.update { it.copy(busy = true) }
-        val account = runCatching { api.account(tenant) }.getOrNull()
+        val result = runCatching { api.account(tenant) }
+        val account = result.getOrNull()
         if (account == null) {
-            _state.update { it.copy(account = null, screen = Screen.LOGIN, busy = false, loaded = true) }
+            _state.update {
+                it.copy(
+                    account = null, screen = Screen.LOGIN, busy = false, loaded = true,
+                    // not being signed in is normal; failing to find out is worth saying
+                    error = if (result.isFailure) networkFailure() else it.error,
+                )
+            }
         } else {
             _state.update { it.copy(account = account, screen = Screen.HOME, busy = false, loaded = true) }
             refresh(showSpinner = false)

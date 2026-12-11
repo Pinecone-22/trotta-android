@@ -438,7 +438,7 @@ private fun StopDetailScreen(state: TransitUiState, vm: TransitViewModel, onOpen
                             if (isFavourite) R.string.favourite_remove else R.string.favourite_add,
                         ),
                         tint = if (isFavourite) {
-                            MaterialTheme.colorScheme.tertiary
+                            Color(0xFFFFC043)
                         } else {
                             MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.6f)
                         },
