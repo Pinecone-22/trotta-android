@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import it.trotta.ticketonbus.R
 import it.trotta.ticketonbus.data.AccountRules
+import it.trotta.ticketonbus.data.OperatorMail
 
 /**
  * Creating an account happens on the operator's own site: this screen collects the same fields as
@@ -199,7 +201,7 @@ internal fun ResetPasswordScreen(state: UiState, vm: AppViewModel) {
         ScreenHeader(
             title = stringResource(R.string.reset_title),
             subtitle = stringResource(state.tenant.labelRes),
-            onBack = { vm.go(Screen.LOGIN) },
+            onBack = { vm.go(if (state.account != null) Screen.ACCOUNT else Screen.LOGIN) },
         )
         Column(
             modifier = Modifier.padding(20.dp),
@@ -229,5 +231,116 @@ internal fun ResetPasswordScreen(state: UiState, vm: AppViewModel) {
                 Text(stringResource(R.string.action_send_reset_link))
             }
         }
+    }
+}
+
+/**
+ * What the app knows about the signed-in account, and the few things that can be done about it.
+ * The operator's site offers no way to edit or delete an account, so correcting a name or
+ * deleting the account goes through a prepared message to the operator.
+ */
+@Composable
+internal fun AccountScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> Unit) {
+    var confirmSignOut by remember { mutableStateOf(false) }
+    if (confirmSignOut) {
+        SignOutDialog(
+            onConfirm = {
+                confirmSignOut = false
+                vm.logout()
+            },
+            onDismiss = { confirmSignOut = false },
+        )
+    }
+    val name = state.account?.fullName
+    val email = state.lastEmail
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        ScreenHeader(
+            title = stringResource(R.string.account_title),
+            subtitle = stringResource(state.tenant.labelRes),
+            onBack = { vm.go(Screen.HOME) },
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AccountRow(stringResource(R.string.account_name), name.orEmpty())
+                    if (!email.isNullOrBlank()) AccountRow(stringResource(R.string.account_email), email)
+                    AccountRow(stringResource(R.string.account_service), stringResource(state.tenant.labelRes))
+                }
+            }
+
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        stringResource(R.string.account_password_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        stringResource(R.string.account_change_password_body),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    TrottaOutlineButton(
+                        onClick = {
+                            // with no e-mail on record, ask for it on the reset screen instead
+                            if (email.isNullOrBlank()) vm.go(Screen.RESET) else vm.requestPasswordReset(email)
+                        },
+                        enabled = !state.busy,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(R.string.account_change_password))
+                    }
+                    if (!state.savedPassword.isNullOrEmpty()) {
+                        Text(
+                            stringResource(R.string.account_saved_password),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        TextButton(onClick = { vm.forgetSavedPassword() }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.account_forget_password))
+                        }
+                    }
+                }
+            }
+
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        stringResource(R.string.account_data_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(stringResource(R.string.account_data_body), style = MaterialTheme.typography.bodySmall)
+                    TrottaOutlineButton(
+                        onClick = { onOpenUrl(OperatorMail.mailtoUrl(name, email)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(R.string.account_write_to_operator))
+                    }
+                }
+            }
+
+            TrottaButton(onClick = { confirmSignOut = true }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.action_sign_out))
+            }
+        }
+    }
+}
+
+@Composable
+private fun AccountRow(label: String, value: String) {
+    Column {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
     }
 }

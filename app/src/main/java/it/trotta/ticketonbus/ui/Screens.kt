@@ -153,6 +153,7 @@ fun TicketOnBusApp(
                     Screen.LOGIN -> LoginScreen(state, vm, onOpenUrl)
                     Screen.REGISTER -> RegisterScreen(state, vm, onOpenUrl)
                     Screen.RESET -> ResetPasswordScreen(state, vm)
+                    Screen.ACCOUNT -> AccountScreen(state, vm, onOpenUrl)
                     Screen.HOME -> HomeScreen(state, vm, onOpenUrl)
                     Screen.BUY -> BuyScreen(state, vm, onOpenUrl)
                     Screen.WALLET -> WalletScreen(state, vm, onOpenUrl)
@@ -334,22 +335,30 @@ private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) ->
 }
 
 @Composable
+internal fun SignOutDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.dialog_sign_out_title)) },
+        text = { Text(stringResource(R.string.dialog_sign_out_body)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text(stringResource(R.string.action_sign_out)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
+}
+
+@Composable
 private fun HomeScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> Unit) {
     var confirmSignOut by remember { mutableStateOf(false) }
     if (confirmSignOut) {
-        AlertDialog(
-            onDismissRequest = { confirmSignOut = false },
-            title = { Text(stringResource(R.string.dialog_sign_out_title)) },
-            text = { Text(stringResource(R.string.dialog_sign_out_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmSignOut = false
-                    vm.logout()
-                }) { Text(stringResource(R.string.action_sign_out)) }
+        SignOutDialog(
+            onConfirm = {
+                confirmSignOut = false
+                vm.logout()
             },
-            dismissButton = {
-                TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.action_cancel)) }
-            },
+            onDismiss = { confirmSignOut = false },
         )
     }
     Column(
@@ -397,6 +406,11 @@ TrottaHero(
                 }
             }
 
+            ActionTile(
+                title = stringResource(R.string.tile_account),
+                subtitle = stringResource(R.string.tile_account_sub),
+                onClick = { vm.go(Screen.ACCOUNT) },
+            )
             ActionTile(
                 title = stringResource(R.string.tile_buy),
                 subtitle = stringResource(R.string.tile_buy_sub),

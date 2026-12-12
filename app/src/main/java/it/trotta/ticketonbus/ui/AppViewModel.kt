@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class Screen { LOGIN, REGISTER, RESET, HOME, BUY, WALLET, HISTORY, CART, TRANSIT, INFO }
+enum class Screen { LOGIN, REGISTER, RESET, ACCOUNT, HOME, BUY, WALLET, HISTORY, CART, TRANSIT, INFO }
 
 data class UiState(
     val tenant: Tenant = Tenant.FIUMICINO,
@@ -132,6 +132,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 .onFailure { e -> _state.update { it.copy(busy = false, error = describe(e)) } }
         }
 
+    /** Removes the password kept on this device; signing in will ask for it again. */
+    fun forgetSavedPassword() {
+        session.savedPassword = null
+        session.rememberPassword = false
+        _state.update {
+            it.copy(
+                savedPassword = null, rememberPassword = false,
+                message = UiMessage.Res(R.string.msg_password_forgotten),
+            )
+        }
+    }
+
     /** Asks the site to e-mail a link for choosing a new password. */
     fun requestPasswordReset(email: String) = viewModelScope.launch {
         val tenant = _state.value.tenant
@@ -141,7 +153,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 if (reply.accepted) {
                     _state.update {
                         it.copy(
-                            screen = Screen.LOGIN, busy = false, lastEmail = email.trim(),
+                            // someone already signed in asked from their account page
+                            screen = if (it.account != null) Screen.ACCOUNT else Screen.LOGIN,
+                            busy = false, lastEmail = email.trim(),
                             message = reply.text?.take(SITE_TEXT_LIMIT)?.let(UiMessage::Raw)
                                 ?: UiMessage.Res(R.string.msg_reset_sent),
                         )
