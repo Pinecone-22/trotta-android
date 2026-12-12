@@ -41,7 +41,7 @@ Richiede JDK 21 e Android SDK con API 36.
 JAVA_HOME=/percorso/del/jdk21 ./gradlew :app:assembleDebug
 ```
 
-APK generato in `app/build/outputs/apk/debug/app-debug.apk`.
+APK generato in `app/build/outputs/apk/debug/app-debug.apk`. Per la versione release (firmata con la chiave di debug, adatta all'installazione diretta e non al Play Store) si usa `:app:assembleRelease`, che produce `app/build/outputs/apk/release/app-release.apk`.
 
 Test unitari:
 
@@ -76,4 +76,4 @@ I file in `app/src/test/resources/fixtures` sono risposte reali catturate da tic
 - A Fiumicino sono noti solo gli orari di partenza dal capolinea, non quelli delle fermate intermedie.
 - Le coordinate delle fermate sono quelle di OpenStreetMap o interpolate, non quelle ufficiali del gestore: per questo l'app non ha una mappa.
 - La validazione di un biglietto richiede il codice vettura esposto a bordo e viene rifiutata dal sistema se il codice è errato.
-- L'app dipende dall'HTML del sito del gestore per l'area clienti e se il sito cambia struttura (IMPROBABILE perche' trotta fa cagare), i parser vanno aggiornati.
+- L'app dipende dall'HTML del sito del gestore per l'area clienti: se il sito cambia struttura, i parser vanno aggiornati.
