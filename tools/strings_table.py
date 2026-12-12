@@ -21,43 +21,28 @@ S = {
                             "D'où viennent les données", "Woher die Daten kommen", "De unde vin datele"),
     "about_sources_body": (
         "Lines, stops and departure times are read from the official Trotta Bus pages and PDFs when they are "
-        "loaded. Stop coordinates come from OpenStreetMap contributors (ODbL), with Google Maps used for "
-        "directions. Tickets are issued and validated by Trotta Bus Services S.p.A. on ticketonbus.trotta.it.",
+        "loaded. Stop coordinates come from OpenStreetMap contributors (ODbL). "
+        "Tickets are issued and validated by Trotta Bus Services S.p.A. on ticketonbus.trotta.it.",
         "Linee, fermate e orari di partenza vengono letti dalle pagine e dai PDF ufficiali Trotta Bus quando "
-        "vengono caricati. Le coordinate delle fermate provengono da OpenStreetMap contributors (ODbL), mentre "
-        "Google Maps è usato per le indicazioni. I ticket sono emessi e validati da Trotta Bus Services S.p.A. "
+        "vengono caricati. Le coordinate delle fermate provengono da OpenStreetMap contributors (ODbL). "
+        "I ticket sono emessi e validati da Trotta Bus Services S.p.A. "
         "su ticketonbus.trotta.it.",
         "Las líneas, paradas y horarios de salida se leen de las páginas y PDF oficiales de Trotta Bus al "
-        "cargarlos. Las coordenadas de las paradas provienen de OpenStreetMap contributors (ODbL) y Google Maps "
-        "se usa para las indicaciones. Los billetes los emite y valida Trotta Bus Services S.p.A. en "
+        "cargarlos. Las coordenadas de las paradas provienen de OpenStreetMap contributors (ODbL). "
+        "Los billetes los emite y valida Trotta Bus Services S.p.A. en "
         "ticketonbus.trotta.it.",
         "Les lignes, arrêts et horaires de départ sont lus depuis les pages et PDF officiels Trotta Bus lors de "
-        "leur chargement. Les coordonnées des arrêts proviennent d'OpenStreetMap contributors (ODbL), Google Maps "
-        "servant aux itinéraires. Les billets sont émis et validés par Trotta Bus Services S.p.A. sur "
+        "leur chargement. Les coordonnées des arrêts proviennent d'OpenStreetMap contributors (ODbL). "
+        "Les billets sont émis et validés par Trotta Bus Services S.p.A. sur "
         "ticketonbus.trotta.it.",
         "Linien, Haltestellen und Abfahrtszeiten werden beim Laden aus den offiziellen Trotta-Bus-Seiten und "
-        "-PDFs gelesen. Haltestellenkoordinaten stammen von OpenStreetMap contributors (ODbL), Google Maps wird "
-        "für die Routenführung genutzt. Tickets werden von Trotta Bus Services S.p.A. auf ticketonbus.trotta.it "
+        "-PDFs gelesen. Haltestellenkoordinaten stammen von OpenStreetMap contributors (ODbL). "
+        "Tickets werden von Trotta Bus Services S.p.A. auf ticketonbus.trotta.it "
         "ausgegeben und entwertet.",
         "Liniile, stațiile și orele de plecare sunt citite din paginile și PDF-urile oficiale Trotta Bus la "
-        "încărcare. Coordonatele stațiilor provin de la OpenStreetMap contributors (ODbL), iar Google Maps este "
-        "folosit pentru indicații. Biletele sunt emise și validate de Trotta Bus Services S.p.A. pe "
+        "încărcare. Coordonatele stațiilor provin de la OpenStreetMap contributors (ODbL). "
+        "Biletele sunt emise și validate de Trotta Bus Services S.p.A. pe "
         "ticketonbus.trotta.it."),
-    "about_estimates_title": ("Estimated times", "Orari stimati", "Horarios estimados", "Horaires estimés",
-                              "Geschätzte Zeiten", "Ore estimate"),
-    "about_estimates_body": (
-        "For Fiumicino the operator publishes departure times from the terminus only. Passage times shown as "
-        "\"estimated\" are calculated from those departures along the route and are not official.",
-        "Per Fiumicino il gestore pubblica solo gli orari di partenza dal capolinea. Gli orari indicati come "
-        "\"stimati\" sono calcolati da quelle partenze lungo il percorso e non sono ufficiali.",
-        "Para Fiumicino el operador publica solo las salidas desde la cabecera. Los horarios marcados como "
-        "\"estimados\" se calculan a partir de esas salidas a lo largo del recorrido y no son oficiales.",
-        "Pour Fiumicino, l'exploitant ne publie que les départs depuis le terminus. Les horaires indiqués comme "
-        "\"estimés\" sont calculés à partir de ces départs le long du parcours et ne sont pas officiels.",
-        "Für Fiumicino veröffentlicht der Betreiber nur Abfahrtszeiten ab der Endhaltestelle. Als \"geschätzt\" "
-        "markierte Zeiten werden daraus entlang der Strecke berechnet und sind nicht offiziell.",
-        "Pentru Fiumicino operatorul publică doar plecările de la capăt. Orele marcate \"estimat\" sunt calculate "
-        "din acele plecări de-a lungul traseului și nu sunt oficiale."),
     "about_trademark": (
         "Trotta Bus, Ticket on Bus and the operator's marks belong to their owners and are used here only to "
         "describe the service.",
@@ -124,9 +109,9 @@ S = {
                      "Bilete anterioare"),
     "tile_transit": ("Stops and lines", "Fermate e linee", "Paradas y líneas", "Arrêts et lignes",
                      "Haltestellen und Linien", "Stații și linii"),
-    "tile_transit_sub": ("Nearby stops, times and live map", "Fermate vicine, orari e mappa",
-                         "Paradas cercanas, horarios y mapa", "Arrêts proches, horaires et carte",
-                         "Haltestellen in der Nähe, Zeiten und Karte", "Stații apropiate, ore și hartă"),
+    "tile_transit_sub": ("Nearby stops and timetables", "Fermate vicine e orari", "Paradas cercanas y horarios",
+                         "Arrêts proches et horaires", "Haltestellen in der Nähe und Fahrpläne",
+                         "Stații apropiate și orare"),
     "section_running_ticket": ("Current ticket", "Ticket in corso", "Billete en curso", "Billet en cours",
                                "Laufendes Ticket", "Bilet în curs"),
 
@@ -258,8 +243,6 @@ S = {
         "Permite locația pentru a vedea stațiile apropiate, distanța pe jos și următoarele autobuze."),
     "action_use_location": ("Use my location", "Usa la mia posizione", "Usar mi ubicación", "Utiliser ma position",
                             "Meinen Standort verwenden", "Folosește locația mea"),
-    "action_see_map": ("See the stops on the map", "Vedi le fermate sulla mappa", "Ver las paradas en el mapa",
-                       "Voir les arrêts sur la carte", "Haltestellen auf der Karte", "Vezi stațiile pe hartă"),
     "transit_nearby_empty": ("No stops in the dataset for this network.", "Nessuna fermata nel dataset per questa rete.",
                              "No hay paradas en los datos de esta red.", "Aucun arrêt dans les données de ce réseau.",
                              "Keine Haltestellen in diesem Netz.", "Nu există stații în datele acestei rețele."),
@@ -278,35 +261,11 @@ S = {
     "stops_none_scheduled": ("No service scheduled at this stop.", "Nessuna corsa in programma per questa fermata.",
                              "No hay servicio programado en esta parada.", "Aucun service prévu à cet arrêt.",
                              "Keine Fahrt an dieser Haltestelle geplant.", "Nicio cursă programată la această stație."),
-    "transit_estimates_banner": (
-        "Times with ~ are calculated from the official departure time at the terminus: the operator does not "
-        "publish passage times per stop.",
-        "Gli orari con ~ sono calcolati dall'orario ufficiale di partenza dal capolinea: il gestore non pubblica "
-        "gli orari di passaggio per singola fermata.",
-        "Los horarios con ~ se calculan desde la salida oficial en la cabecera: el operador no publica horarios "
-        "por parada.",
-        "Les horaires avec ~ sont calculés depuis le départ officiel au terminus : l'exploitant ne publie pas "
-        "d'horaires par arrêt.",
-        "Zeiten mit ~ werden aus der offiziellen Abfahrt an der Endhaltestelle berechnet: Der Betreiber "
-        "veröffentlicht keine Zeiten je Haltestelle.",
-        "Orele cu ~ sunt calculate din plecarea oficială de la capăt: operatorul nu publică ore pe stație."),
-    "transit_map_reach": ("Map and how to get there", "Mappa e come raggiungerla", "Mapa y cómo llegar",
-                          "Carte et accès", "Karte und Anfahrt", "Hartă și cum ajungi"),
-    "transit_reach_prompt": ("Turn on location to work out distance and walking directions.",
-                             "Attiva la posizione per calcolare distanza e indicazioni a piedi.",
-                             "Activa la ubicación para calcular la distancia y las indicaciones a pie.",
-                             "Activez la localisation pour calculer la distance et l'itinéraire à pied.",
-                             "Standort aktivieren für Entfernung und Fußweg.",
-                             "Activează locația pentru distanță și indicații pe jos."),
-    "action_directions": ("Directions on Google Maps", "Indicazioni su Google Maps", "Indicaciones en Google Maps",
-                          "Itinéraire sur Google Maps", "Route in Google Maps", "Indicații pe Google Maps"),
     "transit_times_per_line": ("Times by line", "Orari per linea", "Horarios por línea", "Horaires par ligne",
                                "Zeiten je Linie", "Ore pe linie"),
     "transit_no_lines_for_stop": ("No line linked to this stop.", "Nessuna linea associata a questa fermata.",
                                   "Ninguna línea asociada a esta parada.", "Aucune ligne liée à cet arrêt.",
                                   "Keine Linie mit dieser Haltestelle verknüpft.", "Nicio linie asociată acestei stații."),
-    "chip_estimated": ("estimated", "stimato", "estimado", "estimé", "geschätzt", "estimat"),
-    "chip_official": ("official", "ufficiale", "oficial", "officiel", "offiziell", "oficial"),
     "chip_approx": ("Approximate position", "Posizione approssimativa", "Posición aproximada",
                     "Position approximative", "Ungefähre Position", "Poziție aproximativă"),
     "lines_title": ("Lines and times", "Linee e orari", "Líneas y horarios", "Lignes et horaires",
@@ -323,14 +282,8 @@ S = {
                      "%1$d tabele · %2$d curse · %3$d stații"),
     "service_stops_times": ("Stops and times", "Fermate e orari", "Paradas y horarios", "Arrêts et horaires",
                             "Haltestellen und Zeiten", "Stații și ore"),
-    "map_title": ("Map", "Mappa", "Mapa", "Carte", "Karte", "Hartă"),
-    "map_all_count": ("All (%1$d)", "Tutte (%1$d)", "Todas (%1$d)", "Toutes (%1$d)", "Alle (%1$d)", "Toate (%1$d)"),
-    "map_showing_all": ("Showing every stop on the network.", "Mostro tutte le fermate della rete.",
-                        "Mostrando todas las paradas de la red.", "Tous les arrêts du réseau sont affichés.",
-                        "Alle Haltestellen des Netzes werden angezeigt.", "Afișez toate stațiile din rețea."),
     "action_refresh": ("Refresh", "Aggiorna", "Actualizar", "Actualiser", "Aktualisieren", "Reîncarcă"),
     "action_back": ("Back", "Indietro", "Atrás", "Retour", "Zurück", "Înapoi"),
-    "action_map": ("Map", "Mappa", "Mapa", "Carte", "Karte", "Hartă"),
     "countdown_now": ("now", "ora", "ahora", "maintenant", "jetzt", "acum"),
     "countdown_minutes": ("in %1$d min", "tra %1$d min", "en %1$d min", "dans %1$d min", "in %1$d Min.",
                           "în %1$d min"),
@@ -444,90 +397,14 @@ S.update({
 })
 
 S.update({
-    "map_pick_line": ("Pick a line to see its route.", "Scegli una linea per vederne il percorso.",
-                      "Elige una línea para ver su recorrido.", "Choisissez une ligne pour voir son tracé.",
-                      "Linie wählen, um den Verlauf zu sehen.", "Alege o linie pentru a-i vedea traseul."),
 })
 
 S.update({
-    "google_sign_in": ("Continue with Google", "Continua con Google", "Continuar con Google",
-                       "Continuer avec Google", "Weiter mit Google", "Continuă cu Google"),
-    "google_signed_in_as": ("Signed in with Google as %1$s", "Accesso effettuato con Google come %1$s",
-                            "Sesión iniciada con Google como %1$s", "Connecté avec Google en tant que %1$s",
-                            "Mit Google angemeldet als %1$s", "Autentificat cu Google ca %1$s"),
-    "google_not_configured": (
-        "Google sign-in is not configured in this build. It needs the web client ID of a Google Cloud "
-        "project (GOOGLE_WEB_CLIENT_ID).",
-        "L'accesso con Google non è configurato in questa build. Serve il web client ID di un progetto "
-        "Google Cloud (GOOGLE_WEB_CLIENT_ID).",
-        "El inicio de sesión con Google no está configurado en esta compilación. Necesita el ID de cliente "
-        "web de un proyecto de Google Cloud (GOOGLE_WEB_CLIENT_ID).",
-        "La connexion Google n'est pas configurée dans cette version. Il faut l'ID client web d'un projet "
-        "Google Cloud (GOOGLE_WEB_CLIENT_ID).",
-        "Die Google-Anmeldung ist in diesem Build nicht konfiguriert. Dafür ist die Web-Client-ID eines "
-        "Google-Cloud-Projekts nötig (GOOGLE_WEB_CLIENT_ID).",
-        "Autentificarea cu Google nu este configurată în această versiune. Este nevoie de ID-ul de client "
-        "web al unui proiect Google Cloud (GOOGLE_WEB_CLIENT_ID)."),
-    "google_no_account": ("No Google account is available on this device.",
-                          "Nessun account Google disponibile su questo dispositivo.",
-                          "No hay ninguna cuenta de Google en este dispositivo.",
-                          "Aucun compte Google n'est disponible sur cet appareil.",
-                          "Auf diesem Gerät ist kein Google-Konto verfügbar.",
-                          "Nu există niciun cont Google pe acest dispozitiv."),
-    "google_sign_in_failed": ("Google sign-in failed. Try again.", "Accesso con Google non riuscito. Riprova.",
-                              "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
-                              "La connexion Google a échoué. Réessayez.",
-                              "Google-Anmeldung fehlgeschlagen. Erneut versuchen.",
-                              "Autentificarea cu Google a eșuat. Încearcă din nou."),
-    "msg_google_signed_in": ("Signed in with Google as %1$s.", "Accesso con Google effettuato come %1$s.",
-                             "Sesión iniciada con Google como %1$s.", "Connecté avec Google en tant que %1$s.",
-                             "Mit Google angemeldet als %1$s.", "Autentificat cu Google ca %1$s."),
-    "msg_google_signed_out": ("Google account disconnected.", "Account Google disconnesso.",
-                              "Cuenta de Google desconectada.", "Compte Google déconnecté.",
-                              "Google-Konto getrennt.", "Cont Google deconectat."),
-    "about_google_title": ("Google account", "Account Google", "Cuenta de Google", "Compte Google",
-                           "Google-Konto", "Cont Google"),
-    "about_google_body": (
-        "Signing in with Google is optional and only used to show who is using the app on this device: "
-        "there is no server of ours to send the token to. The ticket account on ticketonbus.trotta.it "
-        "stays separate.",
-        "L'accesso con Google è facoltativo e serve solo a mostrare chi usa l'app su questo dispositivo: "
-        "non esiste un nostro server a cui inviare il token. L'account ticket su ticketonbus.trotta.it "
-        "resta separato.",
-        "Iniciar sesión con Google es opcional y solo sirve para mostrar quién usa la app en este "
-        "dispositivo: no hay ningún servidor nuestro al que enviar el token. La cuenta de billetes en "
-        "ticketonbus.trotta.it es independiente.",
-        "La connexion Google est facultative et sert seulement à indiquer qui utilise l'app sur cet "
-        "appareil : nous n'avons aucun serveur où envoyer le jeton. Le compte de billets sur "
-        "ticketonbus.trotta.it reste séparé.",
-        "Die Google-Anmeldung ist optional und zeigt nur, wer die App auf diesem Gerät nutzt: es gibt "
-        "keinen Server von uns, an den das Token ginge. Das Ticket-Konto auf ticketonbus.trotta.it "
-        "bleibt getrennt.",
-        "Autentificarea cu Google este opțională și arată doar cine folosește aplicația pe acest "
-        "dispozitiv: nu avem un server căruia să trimitem tokenul. Contul de bilete de pe "
-        "ticketonbus.trotta.it rămâne separat."),
 })
 
 S.update({
     "line_label": ("Line %1$s", "Linea %1$s", "Línea %1$s", "Ligne %1$s", "Linie %1$s", "Linia %1$s"),
     "stop_code_label": ("Code %1$s", "Cod. %1$s", "Cód. %1$s", "Code %1$s", "Code %1$s", "Cod %1$s"),
-    "map_you_are_here": ("You are here", "Tu sei qui", "Estás aquí", "Vous êtes ici", "Du bist hier",
-                         "Ești aici"),
-    "reach_summary": (
-        "%1$s towards %2$s, about %3$d min on foot",
-        "%1$s verso %2$s, circa %3$d min a piedi",
-        "%1$s hacia el %2$s, unos %3$d min a pie",
-        "%1$s vers le %2$s, environ %3$d min à pied",
-        "%1$s Richtung %2$s, etwa %3$d Min. zu Fuß",
-        "%1$s spre %2$s, aproximativ %3$d min pe jos"),
-    "compass_n": ("north", "nord", "norte", "nord", "Norden", "nord"),
-    "compass_ne": ("north-east", "nord-est", "noreste", "nord-est", "Nordosten", "nord-est"),
-    "compass_e": ("east", "est", "este", "est", "Osten", "est"),
-    "compass_se": ("south-east", "sud-est", "sureste", "sud-est", "Südosten", "sud-est"),
-    "compass_s": ("south", "sud", "sur", "sud", "Süden", "sud"),
-    "compass_sw": ("south-west", "sud-ovest", "suroeste", "sud-ouest", "Südwesten", "sud-vest"),
-    "compass_w": ("west", "ovest", "oeste", "ouest", "Westen", "vest"),
-    "compass_nw": ("north-west", "nord-ovest", "noroeste", "nord-ouest", "Nordwesten", "nord-vest"),
     "dialog_sign_out_title": ("Sign out?", "Uscire?", "¿Cerrar sesión?", "Se déconnecter ?", "Abmelden?",
                               "Te deconectezi?"),
     "dialog_sign_out_body": (
@@ -542,13 +419,6 @@ S.update({
                       "Offizielle Fahrpläne – www.trotta.it", "Orare oficiale – www.trotta.it"),
     "login_remember_password": ("Remember password", "Ricorda la password", "Recordar contraseña",
                                 "Mémoriser le mot de passe", "Passwort merken", "Ține minte parola"),
-    "action_check_live_times": (
-        "Check the real time on Google Maps",
-        "Controlla l'orario reale su Google Maps",
-        "Consulta el horario real en Google Maps",
-        "Vérifier l'horaire réel sur Google Maps",
-        "Echtzeit auf Google Maps prüfen",
-        "Verifică ora reală pe Google Maps"),
 })
 
 P = {

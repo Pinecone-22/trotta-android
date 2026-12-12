@@ -25,7 +25,7 @@ class TransitDatasetTest {
     @Test
     fun `bundled dataset parses into both networks`() {
         val data = dataset()
-        assertEquals(3, data.schemaVersion)
+        assertEquals(4, data.schemaVersion)
         assertEquals(setOf("campobasso", "fiumicino"), data.networks.map { it.id }.toSet())
         assertTrue(data.attribution.contains("OpenStreetMap"))
     }
@@ -85,22 +85,19 @@ class TransitDatasetTest {
     }
 
     @Test
-    fun `every fiumicino service carries a time for every stop`() {
-
+    fun `fiumicino keeps only the operator's published departure times`() {
+        // the operator publishes departures from the terminus only; the computed passage times
+        // for the other stops are no longer part of the data
         val fco = dataset().networks.first { it.id == "fiumicino" }
         fco.lines.forEach { line ->
             line.services.forEach { service ->
                 assertTrue(
-                    "line ${line.id} service ${service.id} has a stop without times",
-                    service.stops.all { it.times.isNotEmpty() },
-                )
-                assertFalse(
-                    "terminus must stay official for ${service.id}",
-                    service.stops.first().estimated,
+                    "line ${line.id} service ${service.id} has no departure times at its terminus",
+                    service.stops.first().times.isNotEmpty(),
                 )
                 assertTrue(
-                    "at least one stop must be flagged estimated for ${service.id}",
-                    service.stops.any { it.estimated },
+                    "line ${line.id} service ${service.id} still carries computed times",
+                    service.stops.drop(1).all { it.times.isEmpty() },
                 )
             }
         }
@@ -119,10 +116,6 @@ class TransitDatasetTest {
         assertEquals("300 m", Geo.formatDistance(300.0))
         assertEquals("1.2 km", Geo.formatDistance(1234.0))
         assertTrue(Geo.walkMinutes(800.0) >= 1)
-        assertEquals(0, Geo.compassIndex(0.0))
-        assertEquals(2, Geo.compassIndex(90.0))
-        assertEquals(0, Geo.compassIndex(359.0))
-        assertEquals(7, Geo.compassIndex(315.0))
     }
 
     private fun syntheticNetwork(): TransitNetwork {
@@ -234,29 +227,6 @@ class TransitDatasetTest {
         assertTrue(Departures.isHoliday(LocalDate.of(2026, 8, 16)))
         assertFalse(Departures.isHoliday(LocalDate.of(2026, 9, 21)))
         assertTrue(Departures.dayTypesFor(LocalDate.of(2026, 12, 25)) == setOf(DayType.FESTIVO))
-    }
-
-    @Test
-    fun `reach info reports distance bearing and walking time`() {
-        val stop = TransitStop("a", "Stop a", 41.5610, 14.6630, false, "", listOf("1"), "test")
-        val info = Reach.info(41.5603, 14.6627, stop)
-        assertTrue(info.distanceMeters in 50.0..150.0)
-        assertEquals(0, info.compassIndex)
-        assertTrue(info.walkMinutes >= 1)
-        assertTrue(info.distanceLabel.endsWith(" m"))
-        val line = Reach.line(41.5603, 14.6627, stop)
-        assertEquals(2, line.size)
-        assertTrue(Reach.googleMapsUrl(41.5603, 14.6627, stop).startsWith("https://www.google.com/maps/dir/"))
-    }
-
-    @Test
-    fun `transit directions url points at the stop in transit mode with no fixed origin`() {
-        val stop = TransitStop("a", "Stop a", 41.5610, 14.6630, false, "", listOf("1"), "test")
-        val url = Reach.transitDirectionsUrl(stop)
-        assertTrue(url.startsWith("https://www.google.com/maps/dir/"))
-        assertTrue(url.contains("destination=41.561,14.663"))
-        assertTrue(url.contains("travelmode=transit"))
-        assertFalse(url.contains("origin="))
     }
 
     @Test

@@ -8,13 +8,12 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.MonthDay
 import java.time.ZoneId
-import kotlin.math.abs
 import kotlin.math.asin
-import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
+import kotlin.math.abs
 
 interface TransitProvider {
     suspend fun load(): TransitDataset
@@ -35,18 +34,6 @@ object Geo {
             cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) * sin(dLon / 2) * sin(dLon / 2)
         return 2 * EARTH_RADIUS_M * asin(sqrt(a.coerceIn(0.0, 1.0)))
     }
-
-    fun bearingDegrees(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
-        val p1 = Math.toRadians(lat1)
-        val p2 = Math.toRadians(lat2)
-        val dl = Math.toRadians(lon2 - lon1)
-        val y = sin(dl) * cos(p2)
-        val x = cos(p1) * sin(p2) - sin(p1) * cos(p2) * cos(dl)
-        return (Math.toDegrees(atan2(y, x)) + 360.0) % 360.0
-    }
-
-    /** 0 = north, 1 = north-east, 2 = east ... 7 = north-west. */
-    fun compassIndex(degrees: Double): Int = (((degrees % 360.0) + 360.0) % 360.0 / 45.0).roundToInt() % 8
 
     fun walkMinutes(distanceMeters: Double): Int =
         (distanceMeters * 1.25 / 80.0).roundToInt().coerceAtLeast(1)
@@ -102,7 +89,6 @@ object Departures {
                     .filter { svc -> svc.runsOn.any { it in types } && (svc.season == Season.ANNUALE || svc.season == season) }
                     .forEach { svc ->
                         val at = svc.stops.firstOrNull { it.stopId == stopId } ?: return@forEach
-                        val isTerminus = svc.stops.firstOrNull()?.stopId == stopId
                         at.times.forEach { raw ->
                             val parsed = parseMinutes(raw) ?: return@forEach
                             val minutes = if (offset < 0) parsed - MINUTES_PER_DAY else parsed
@@ -117,15 +103,13 @@ object Departures {
                                 timeMinutes = minutes,
                                 time = formatMinutes(minutes),
                                 dayOffset = maxOf(offset, 0),
-                                estimated = at.estimated,
-                                fromTerminus = isTerminus || !at.estimated,
                             )
                         }
                     }
             }
             if (offset >= 0 && result.size >= limit) break
         }
-        return result.sortedWith(compareBy({ it.dayOffset }, { it.timeMinutes }, { it.estimated }))
+        return result.sortedWith(compareBy({ it.dayOffset }, { it.timeMinutes }))
             .distinctBy { "${it.lineId}|${it.timeMinutes}|${it.dayOffset}" }
             .take(limit)
     }
@@ -176,40 +160,4 @@ object Departures {
     private const val MINUTES_PER_DAY = 24 * 60
 
     fun nowDefault(): LocalDateTime = LocalDateTime.now(SERVICE_ZONE)
-}
-
-data class ReachInfo(
-    val distanceMeters: Double,
-    val bearingDegrees: Double,
-    val walkMinutes: Int,
-) {
-    val compassIndex: Int get() = Geo.compassIndex(bearingDegrees)
-    val distanceLabel: String get() = Geo.formatDistance(distanceMeters)
-}
-
-object Reach {
-    fun info(fromLat: Double, fromLon: Double, stop: TransitStop): ReachInfo {
-        val distance = Geo.distanceMeters(fromLat, fromLon, stop.lat, stop.lon)
-        return ReachInfo(
-            distanceMeters = distance,
-            bearingDegrees = Geo.bearingDegrees(fromLat, fromLon, stop.lat, stop.lon),
-            walkMinutes = Geo.walkMinutes(distance),
-        )
-    }
-
-    fun line(fromLat: Double, fromLon: Double, stop: TransitStop): List<GeoPoint> =
-        listOf(GeoPoint(fromLat, fromLon), GeoPoint(stop.lat, stop.lon))
-
-    fun googleMapsUrl(fromLat: Double, fromLon: Double, stop: TransitStop): String =
-        "https://www.google.com/maps/dir/?api=1&origin=$fromLat,$fromLon" +
-            "&destination=${stop.lat},${stop.lon}&travelmode=walking"
-
-    /**
-     * Opens Google's own transit directions to this stop, with no origin set so Maps falls
-     * back to the device's current location. For lines whose passage time here is an estimate
-     * (see [it.trotta.ticketonbus.data.transit.StopTime.estimated]), this is the way to check
-     * a real, independently sourced prediction instead of our distance-based guess.
-     */
-    fun transitDirectionsUrl(stop: TransitStop): String =
-        "https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lon}&travelmode=transit"
 }

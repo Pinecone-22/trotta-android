@@ -26,8 +26,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import it.trotta.ticketonbus.R
+import androidx.compose.ui.unit.sp
 
 // Components that reproduce www.trotta.it visuals: square white boxes with a
 // thin gray border, solid red square buttons (hover tone #ba0303), dark gray

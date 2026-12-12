@@ -1,24 +1,7 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-}
-
-val googleClientId: String = run {
-    val props = Properties()
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use { props.load(it) }
-    (props.getProperty("GOOGLE_WEB_CLIENT_ID") ?: (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?)
-        ?: System.getenv("GOOGLE_WEB_CLIENT_ID")).orEmpty().trim()
-}
-
-val mapsApiKey: String = run {
-    val props = Properties()
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use { props.load(it) }
-    (props.getProperty("MAPS_API_KEY") ?: (project.findProperty("MAPS_API_KEY") as String?)).orEmpty().trim()
 }
 
 android {
@@ -26,14 +9,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
-        buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
-        buildConfigField("String", "GOOGLE_CLIENT_ID", "\"$googleClientId\"")
         applicationId = "it.trotta.ticketonbus"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     buildTypes {
@@ -83,11 +63,6 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.jsoup)
     implementation(libs.coroutines.android)
-    implementation(libs.osmdroid)
-    implementation(libs.play.services.maps)
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services.auth)
-    implementation(libs.googleid)
 
     testImplementation(libs.junit)
     testImplementation(libs.json)

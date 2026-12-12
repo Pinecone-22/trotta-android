@@ -46,7 +46,6 @@ class TransitRepository(private val assets: AssetManager) {
                                     stopId = st.optString("stopId"),
                                     stopName = st.optString("name"),
                                     times = st.optJSONArray("times").stringList(),
-                                    estimated = st.optBoolean("estimated", false),
                                 )
                             },
                         )

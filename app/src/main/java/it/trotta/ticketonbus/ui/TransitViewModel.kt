@@ -9,8 +9,6 @@ import it.trotta.ticketonbus.data.transit.Geo
 import it.trotta.ticketonbus.data.transit.GeoPoint
 import it.trotta.ticketonbus.data.transit.LocationProvider
 import it.trotta.ticketonbus.data.transit.NearbyStop
-import it.trotta.ticketonbus.data.transit.Reach
-import it.trotta.ticketonbus.data.transit.ReachInfo
 import it.trotta.ticketonbus.data.transit.TransitLine
 import it.trotta.ticketonbus.data.transit.TransitNetwork
 import it.trotta.ticketonbus.data.transit.TransitRepository
@@ -26,7 +24,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 
-enum class TransitScreen { NEARBY, STOPS, STOP, LINES, LINE, MAP }
+enum class TransitScreen { NEARBY, STOPS, STOP, LINES, LINE }
 
 data class TransitUiState(
     val loading: Boolean = true,
@@ -50,8 +48,6 @@ data class TransitUiState(
     val now: LocalDateTime = Departures.nowDefault(),
 
     val networkPinned: Boolean = false,
-
-    val mapLineId: String? = null,
 ) {
     companion object {
         const val CAMPOBASSO = "campobasso"
@@ -119,31 +115,10 @@ class TransitViewModel(app: Application) : AndroidViewModel(app) {
             .sortedBy { it.name.lowercase() }
     }
 
-    fun reachInfo(stop: TransitStop): ReachInfo? {
-        val loc = _state.value.location ?: return null
-        return Reach.info(loc.lat, loc.lon, stop)
-    }
-
-    fun reachLine(stop: TransitStop): List<GeoPoint> {
-        val loc = _state.value.location ?: return emptyList()
-        return Reach.line(loc.lat, loc.lon, stop)
-    }
-
-    fun mapsUrl(stop: TransitStop): String? {
-        val loc = _state.value.location ?: return null
-        return Reach.googleMapsUrl(loc.lat, loc.lon, stop)
-    }
-
-    fun transitUrl(stop: TransitStop): String = Reach.transitDirectionsUrl(stop)
-
     fun departures(stopId: String?, limit: Int = 8): List<Departure> {
         val net = network ?: return emptyList()
         val id = stopId ?: return emptyList()
-        if (ESTIMATED_TIMES_ENABLED) return Departures.upcoming(net, id, _state.value.now, limit)
-        // fetch everything, drop the estimated ones, then apply the limit
-        return Departures.upcoming(net, id, _state.value.now, Int.MAX_VALUE)
-            .filterNot { it.estimated }
-            .take(limit)
+        return Departures.upcoming(net, id, _state.value.now, limit)
     }
 
     private fun push() {
@@ -165,26 +140,6 @@ class TransitViewModel(app: Application) : AndroidViewModel(app) {
     fun openLine(lineId: String) {
         push()
         _state.update { it.copy(screen = TransitScreen.LINE, lineId = lineId) }
-    }
-
-    fun openMap(lineId: String? = null) {
-        push()
-        _state.update { it.copy(screen = TransitScreen.MAP, mapLineId = lineId) }
-    }
-
-    fun selectMapLine(lineId: String?) = _state.update { it.copy(mapLineId = lineId) }
-
-    fun lineRoute(line: TransitLine): List<Pair<Double, Double>> {
-        val net = network ?: return emptyList()
-        val stopsById = net.stops.associateBy { it.id }
-        val variant = line.services.maxByOrNull { it.stops.size } ?: return emptyList()
-        return variant.stops.mapNotNull { stopsById[it.stopId]?.let { stop -> stop.lat to stop.lon } }
-    }
-
-    fun networkCenter(): Pair<Double, Double>? {
-        val stops = network?.stops.orEmpty()
-        if (stops.isEmpty()) return null
-        return stops.map { it.lat }.average() to stops.map { it.lon }.average()
     }
 
     fun back(): Boolean {

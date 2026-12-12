@@ -19,8 +19,6 @@ data class StopTime(
     val stopId: String,
     val stopName: String,
     val times: List<String>,
-
-    val estimated: Boolean = false,
 ) {
 
     fun departures(): List<String> = times
@@ -148,10 +146,6 @@ data class Departure(
     val time: String,
 
     val dayOffset: Int = 0,
-
-    val estimated: Boolean = false,
-
-    val fromTerminus: Boolean = false,
 )
 
 data class NearbyStop(

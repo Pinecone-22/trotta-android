@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -40,8 +39,6 @@ import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -50,7 +47,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -60,17 +56,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -85,6 +78,9 @@ import it.trotta.ticketonbus.data.CartItem
 import it.trotta.ticketonbus.data.Tenant
 import it.trotta.ticketonbus.data.Ticket
 import it.trotta.ticketonbus.data.TicketStatus
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 @Composable
 fun TicketOnBusApp(
@@ -245,8 +241,6 @@ private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) ->
                 style = MaterialTheme.typography.bodyMedium,
             )
 
-            GoogleBlock(state, vm)
-
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.login_service), style = MaterialTheme.typography.labelLarge)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -393,8 +387,6 @@ TrottaHero(
                     }
                 }
             }
-
-            GoogleBlock(state, vm, compact = true)
 
             ActionTile(
                 title = stringResource(R.string.tile_buy),
@@ -850,18 +842,6 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
             TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        stringResource(R.string.about_google_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(stringResource(R.string.about_google_body), style = MaterialTheme.typography.bodySmall)
-                    GoogleBlock(state, vm, compact = true)
-                }
-            }
-
-            TrottaCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
                         stringResource(R.string.language_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
@@ -894,12 +874,6 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
             TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        stringResource(R.string.about_estimates_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(stringResource(R.string.about_estimates_body), style = MaterialTheme.typography.bodySmall)
-                    Text(
                         stringResource(R.string.transit_works_offline),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -908,52 +882,6 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
             }
 
             TrottaFooter()
-        }
-    }
-}
-
-@Composable
-private fun GoogleBlock(state: UiState, vm: AppViewModel, compact: Boolean = false) {
-    val context = LocalContext.current
-    if (!GoogleSignIn.isConfigured) {
-        if (!compact) WarningBanner(stringResource(R.string.google_not_configured))
-        return
-    }
-    val account = state.googleAccount
-    if (account == null) {
-        TrottaOutlineButton(
-            onClick = { vm.googleSignIn(context) },
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(stringResource(R.string.google_sign_in))
-        }
-    } else {
-        TrottaCard(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        stringResource(R.string.google_signed_in_as, account.label),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                    )
-                    account.email?.let {
-                        Text(
-                            it,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                TextButton(onClick = { vm.googleSignOut() }) {
-                    Text(stringResource(R.string.action_sign_out))
-                }
-            }
         }
     }
 }

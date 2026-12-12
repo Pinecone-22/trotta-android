@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import it.trotta.ticketonbus.R
 import it.trotta.ticketonbus.data.Account
 import it.trotta.ticketonbus.data.CartItem
-import it.trotta.ticketonbus.data.GoogleAccount
 import it.trotta.ticketonbus.data.PaymentHandoff
 import it.trotta.ticketonbus.data.SessionStore
 import it.trotta.ticketonbus.data.Tenant
@@ -40,8 +39,6 @@ data class UiState(
     val rememberPassword: Boolean = false,
     val loaded: Boolean = false,
     val language: AppLanguage = AppLanguage.SYSTEM,
-
-    val googleAccount: GoogleAccount? = null,
 )
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -57,7 +54,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             savedPassword = if (session.rememberPassword) session.savedPassword else null,
             rememberPassword = session.rememberPassword,
             language = AppLanguage.fromTag(prefs.language),
-            googleAccount = session.googleAccount,
         ),
     )
     val state: StateFlow<UiState> = _state.asStateFlow()
@@ -205,36 +201,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 refresh(showSpinner = false)
             }
             .onFailure { e -> _state.update { it.copy(busy = false, error = describe(e)) } }
-    }
-
-    fun googleSignIn(context: android.content.Context) = viewModelScope.launch {
-        _state.update { it.copy(busy = true, error = null) }
-        runCatching { GoogleSignIn.signIn(context) }
-            .onSuccess { account ->
-                session.googleAccount = account
-                _state.update {
-                    it.copy(
-                        busy = false,
-                        googleAccount = account,
-                        message = UiMessage.Res(R.string.msg_google_signed_in, listOf(account.label)),
-                    )
-                }
-            }
-            .onFailure { e -> _state.update { it.copy(busy = false, error = googleFailure(e)) } }
-    }
-
-    fun googleSignOut() {
-        session.googleAccount = null
-        _state.update {
-            it.copy(googleAccount = null, message = UiMessage.Res(R.string.msg_google_signed_out))
-        }
-    }
-
-    private fun googleFailure(e: Throwable): UiMessage? = when ((e as? GoogleSignInException)?.kind) {
-        GoogleSignInException.Kind.CANCELLED -> null
-        GoogleSignInException.Kind.NOT_CONFIGURED -> UiMessage.Res(R.string.google_not_configured)
-        GoogleSignInException.Kind.NO_ACCOUNT -> UiMessage.Res(R.string.google_no_account)
-        else -> UiMessage.Res(R.string.google_sign_in_failed)
     }
 
     fun setLanguage(language: AppLanguage) {

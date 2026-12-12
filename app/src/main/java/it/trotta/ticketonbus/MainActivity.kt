@@ -9,7 +9,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.browser.customtabs.CustomTabsIntent
-import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import it.trotta.ticketonbus.data.AppPreferences
 import it.trotta.ticketonbus.ui.AppViewModel
@@ -17,6 +16,7 @@ import it.trotta.ticketonbus.ui.Locales
 import it.trotta.ticketonbus.ui.TicketOnBusApp
 import it.trotta.ticketonbus.ui.TransitViewModel
 import it.trotta.ticketonbus.ui.theme.TicketOnBusTheme
+import androidx.compose.runtime.getValue
 
 class MainActivity : ComponentActivity() {
 

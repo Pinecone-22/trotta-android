@@ -37,25 +37,8 @@ class SessionStore(context: Context) : CookieJar {
         set(value) = prefs.edit().putString(KEY_PASSWORD, value).apply()
 
     var rememberPassword: Boolean
-        get() = prefs.getBoolean(KEY_REMEMBER_PW, true)
+        get() = prefs.getBoolean(KEY_REMEMBER_PW, false)
         set(value) = prefs.edit().putBoolean(KEY_REMEMBER_PW, value).apply()
-
-    var googleAccount: GoogleAccount?
-        get() {
-            val id = prefs.getString(KEY_GOOGLE_ID, null) ?: return null
-            return GoogleAccount(
-                id = id,
-                email = prefs.getString(KEY_GOOGLE_EMAIL, null),
-                displayName = prefs.getString(KEY_GOOGLE_NAME, null),
-                pictureUrl = prefs.getString(KEY_GOOGLE_PICTURE, null),
-            )
-        }
-        set(value) = prefs.edit()
-            .putString(KEY_GOOGLE_ID, value?.id)
-            .putString(KEY_GOOGLE_EMAIL, value?.email)
-            .putString(KEY_GOOGLE_NAME, value?.displayName)
-            .putString(KEY_GOOGLE_PICTURE, value?.pictureUrl)
-            .apply()
 
     override fun saveFromResponse(url: HttpUrl, cookies: List<Cookie>) {
         synchronized(lock) {
@@ -160,9 +143,5 @@ class SessionStore(context: Context) : CookieJar {
         const val KEY_EMAIL = "email"
         const val KEY_PASSWORD = "password"
         const val KEY_REMEMBER_PW = "remember_password"
-        const val KEY_GOOGLE_ID = "google_id"
-        const val KEY_GOOGLE_EMAIL = "google_email"
-        const val KEY_GOOGLE_NAME = "google_name"
-        const val KEY_GOOGLE_PICTURE = "google_picture"
     }
 }

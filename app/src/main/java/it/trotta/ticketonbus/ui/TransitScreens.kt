@@ -32,18 +32,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -120,7 +115,6 @@ fun TransitApp(state: TransitUiState, vm: TransitViewModel, onOpenUrl: (String) 
                     TransitScreen.STOP -> StopDetailScreen(state, vm, onOpenUrl)
                     TransitScreen.LINES -> LinesScreen(state, vm)
                     TransitScreen.LINE -> LineDetailScreen(state, vm)
-                    TransitScreen.MAP -> MapScreen(state, vm)
                 }
             }
             AnimatedVisibility(
@@ -152,19 +146,11 @@ private fun NearbyScreen(state: TransitUiState, vm: TransitViewModel, onExit: ()
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.transit_title),
-            subtitle = listOfNotNull(
-                network?.name,
-                activeMapProvider.label.takeIf { MAPS_FEATURE_ENABLED },
-            ).joinToString(" · "),
+            subtitle = network?.name,
             onBack = onExit,
             actions = {
                 IconButton(onClick = { vm.requestLocation() }) {
                     Icon(Icons.Filled.LocationOn, contentDescription = stringResource(R.string.action_use_location))
-                }
-                if (MAPS_FEATURE_ENABLED) {
-                    IconButton(onClick = { vm.go(TransitScreen.MAP) }) {
-                        Icon(Icons.Filled.Place, contentDescription = stringResource(R.string.action_map))
-                    }
                 }
             },
         )
@@ -254,13 +240,6 @@ private fun NearbyScreen(state: TransitUiState, vm: TransitViewModel, onExit: ()
                             nowMinutes = nowMinutes,
                             onClick = { vm.openStop(item.stop.id) },
                         )
-                    }
-                    if (MAPS_FEATURE_ENABLED) {
-                        OutlinedButton(onClick = { vm.go(TransitScreen.MAP) }, modifier = Modifier.fillMaxWidth()) {
-                            Icon(Icons.Filled.Place, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.action_see_map))
-                        }
                     }
                 }
             }
@@ -396,7 +375,6 @@ private fun NextBusChip(departure: Departure) {
         Text(
             text = buildString {
                 append("L").append(departure.lineId).append(" ").append(departure.time)
-                if (departure.estimated) append(" ~")
             },
             style = MaterialTheme.typography.labelMedium,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -417,15 +395,11 @@ private fun StopDetailScreen(state: TransitUiState, vm: TransitViewModel, onOpen
     }
     val lines = vm.network?.lines.orEmpty().filter { it.id in stop.lines }
     val departures = vm.departures(stop.id, 24)
-    val reach = vm.reachInfo(stop)
-    val path = vm.reachLine(stop)
     val user = state.location
     val nowMinutes = state.now.hour * 60 + state.now.minute
     val today = departures.filter { it.dayOffset == 0 }
     val tomorrow = departures.filter { it.dayOffset > 0 }
     val isFavourite = stop.id in state.favourites
-    val youAreHere = stringResource(R.string.map_you_are_here)
-
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenHeader(
             title = stop.name,
@@ -446,11 +420,6 @@ private fun StopDetailScreen(state: TransitUiState, vm: TransitViewModel, onOpen
                         },
                         modifier = Modifier.graphicsLayer(scaleX = starScale, scaleY = starScale),
                     )
-                }
-                if (MAPS_FEATURE_ENABLED) {
-                    IconButton(onClick = { vm.openMap() }) {
-                        Icon(Icons.Filled.Place, contentDescription = stringResource(R.string.action_map))
-                    }
                 }
             },
         )
@@ -491,82 +460,6 @@ private fun StopDetailScreen(state: TransitUiState, vm: TransitViewModel, onOpen
                 )
                 tomorrow.take(8).forEach { dep -> DepartureRow(dep, nowMinutes) }
             }
-            if (departures.any { it.estimated }) {
-                WarningBanner(stringResource(R.string.transit_estimates_banner))
-                if (MAPS_FEATURE_ENABLED) {
-                    OutlinedButton(
-                        onClick = { onOpenUrl(vm.transitUrl(stop)) },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.action_check_live_times))
-                    }
-                }
-            }
-
-            if (MAPS_FEATURE_ENABLED) {
-                Text(
-                    stringResource(R.string.transit_map_reach),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                if (user != null) {
-                    if (reach != null) {
-                        Text(
-                            stringResource(
-                                R.string.reach_summary,
-                                reach.distanceLabel,
-                                stringResource(COMPASS_LABELS[reach.compassIndex]),
-                                reach.walkMinutes,
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                } else {
-                    Text(
-                        stringResource(R.string.transit_reach_prompt),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    OutlinedButton(onClick = { vm.requestLocation() }, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.action_use_location))
-                    }
-                }
-                val pins = buildList {
-                    if (user != null) add(MapPin("me", user.lat, user.lon, youAreHere, isUser = true))
-                    add(
-                        MapPin(
-                            id = stop.id,
-                            lat = stop.lat,
-                            lon = stop.lon,
-                            title = stop.name,
-                            snippet = departures.firstOrNull()?.let { "L${it.lineId} · ${it.time}" },
-                        ),
-                    )
-                }
-                val routes = buildList {
-                    lines.take(3).forEachIndexed { index, line ->
-                        val points = vm.lineRoute(line)
-                        if (points.size >= 2) add(MapRoute(points, lineColor(index), 7f))
-                    }
-                    if (path.size >= 2) add(MapRoute(path.map { it.lat to it.lon }, 0xFF546E7A.toInt(), 8f))
-                }
-                AppMapView(
-                    pins = pins,
-                    routes = routes,
-                    center = stop.lat to stop.lon,
-                    zoom = 15.0,
-                    onPinClick = { pin -> if (pin.id != "me") vm.openStop(pin.id) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(260.dp),
-                )
-                val mapsUrl = vm.mapsUrl(stop)
-                if (mapsUrl != null) {
-                    Button(onClick = { onOpenUrl(mapsUrl) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.action_directions))
-                    }
-                }
-            }
 
             Text(
                 stringResource(R.string.transit_times_per_line),
@@ -605,10 +498,6 @@ private fun DepartureRow(departure: Departure, nowMinutes: Int) {
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                    }
-                    if (departure.estimated) {
-                        Spacer(Modifier.width(6.dp))
-                        EstimatedChip()
                     }
                 }
                 if (departure.heading.isNotBlank()) {
@@ -662,12 +551,11 @@ private fun LineTimesCard(line: TransitLine, stop: TransitStop, onOpenLine: () -
             HorizontalDivider()
             line.services.forEach { service ->
                 val column = Departures.stopTime(service, stop.id)
-                if (column != null && column.times.isNotEmpty() && (ESTIMATED_TIMES_ENABLED || !column.estimated)) {
+                if (column != null && column.times.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             service.runsOn.forEach { LineChip(stringResource(it.labelRes)) }
                             LineChip(stringResource(service.season.labelRes))
-                            if (column.estimated) EstimatedChip() else OfficialChip()
                         }
                         Text(
                             column.times.joinToString(" · "),
@@ -778,20 +666,12 @@ private fun LineDetailScreen(state: TransitUiState, vm: TransitViewModel) {
         }
         return
     }
-    val route = vm.lineRoute(line)
     val stops = line.stops
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenHeader(
             title = line.name,
             subtitle = line.description.ifBlank { vm.network?.name.orEmpty() },
             onBack = { vm.back() },
-            actions = {
-                if (MAPS_FEATURE_ENABLED) {
-                    IconButton(onClick = { vm.openMap(line.id) }) {
-                        Icon(Icons.Filled.Place, contentDescription = stringResource(R.string.action_map))
-                    }
-                }
-            },
         )
         Column(
             modifier = Modifier
@@ -800,19 +680,6 @@ private fun LineDetailScreen(state: TransitUiState, vm: TransitViewModel) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (MAPS_FEATURE_ENABLED && route.size >= 2) {
-                AppMapView(
-                    pins = stops.mapNotNull { vm.stop(it.stopId) }
-                        .map { stop -> MapPin(stop.id, stop.lat, stop.lon, stop.name) },
-                    routes = listOf(MapRoute(route, lineColor(0), 10f)),
-                    center = route.first(),
-                    zoom = 13.0,
-                    onPinClick = { pin -> vm.openStop(pin.id) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(240.dp),
-                )
-            }
             Text(
                 stringResource(
                     R.string.line_summary,
@@ -863,18 +730,12 @@ private fun ServiceCard(service: TransitService, vm: TransitViewModel) {
                         .fillMaxWidth()
                         .clickable(enabled = stop != null) { stop?.let { vm.openStop(it.id) } },
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            st.stopName,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.weight(1f),
-                        )
-                        if (ESTIMATED_TIMES_ENABLED || !st.estimated) {
-                            if (st.estimated) EstimatedChip() else OfficialChip()
-                        }
-                    }
-                    if (ESTIMATED_TIMES_ENABLED || !st.estimated) {
+                    Text(
+                        st.stopName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    if (st.times.isNotEmpty()) {
                         Text(
                             st.times.joinToString(" · "),
                             style = MaterialTheme.typography.bodySmall,
@@ -882,103 +743,6 @@ private fun ServiceCard(service: TransitService, vm: TransitViewModel) {
                             modifier = Modifier.horizontalScroll(rememberScrollState()),
                         )
                     }
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun MapScreen(state: TransitUiState, vm: TransitViewModel) {
-    val network = vm.network
-    val user = state.location
-    val lines = network?.lines.orEmpty()
-    val selected = lines.firstOrNull { it.id == state.mapLineId }
-    val youAreHere = stringResource(R.string.map_you_are_here)
-    val visibleStops = if (user != null) vm.nearby(120).map { it.stop } else network?.stops.orEmpty()
-    val center = user?.let { it.lat to it.lon }
-        ?: visibleStops.firstOrNull()?.let { it.lat to it.lon }
-        ?: vm.networkCenter()
-        ?: (41.77 to 12.23)
-
-    Column(modifier = Modifier.fillMaxSize()) {
-        ScreenHeader(
-            title = selected?.name ?: stringResource(R.string.map_title),
-            subtitle = listOfNotNull(network?.name, activeMapProvider.label).joinToString(" · "),
-            onBack = { vm.back() },
-            actions = {
-                IconButton(onClick = { vm.requestLocation() }) {
-                    Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.action_refresh))
-                }
-            },
-        )
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-        ) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SelectableChip(
-                    label = stringResource(R.string.map_all_count, lines.size),
-                    selected = selected == null,
-                ) { vm.selectMapLine(null) }
-                lines.forEach { line ->
-                    SelectableChip(line.id, line.id == selected?.id) { vm.selectMapLine(line.id) }
-                }
-            }
-            if (selected == null) {
-                Text(
-                    stringResource(R.string.map_pick_line),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
-        val routes = remember(selected?.id, state.networkId) {
-            selected?.let { line ->
-                val points = vm.lineRoute(line)
-                if (points.size >= 2) listOf(MapRoute(points, lineColor(0), 11f)) else emptyList()
-            }.orEmpty()
-        }
-        val pins = remember(state.location, state.networkId, state.now, youAreHere) {
-            visibleStops.map { stop ->
-                MapPin(
-                    id = stop.id,
-                    lat = stop.lat,
-                    lon = stop.lon,
-                    title = stop.name,
-                    snippet = vm.departures(stop.id, 1).firstOrNull()?.let { "L${it.lineId} · ${it.time}" },
-                )
-            } + listOfNotNull(user?.let { MapPin("me", it.lat, it.lon, youAreHere, isUser = true) })
-        }
-        AppMapView(
-            pins = pins,
-            routes = routes,
-            center = center,
-            zoom = if (selected != null) 12.5 else 13.0,
-            onPinClick = { pin -> if (pin.id != "me") vm.openStop(pin.id) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-        )
-        if (user == null) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.map_showing_all),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                )
-                TrottaButton(onClick = { vm.requestLocation() }) {
-                    Text(stringResource(R.string.action_use_location))
                 }
             }
         }
@@ -1002,36 +766,6 @@ private fun LineChip(label: String) {
 }
 
 @Composable
-private fun EstimatedChip() {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        shape = RoundedCornerShape(3.dp),
-    ) {
-        Text(
-            stringResource(R.string.chip_estimated),
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-        )
-    }
-}
-
-@Composable
-private fun OfficialChip() {
-    Surface(
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        shape = RoundedCornerShape(3.dp),
-    ) {
-        Text(
-            stringResource(R.string.chip_official),
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-        )
-    }
-}
-
-@Composable
 private fun ChipWarning(label: String) {
     Surface(
         color = MaterialTheme.colorScheme.errorContainer,
@@ -1045,16 +779,3 @@ private fun ChipWarning(label: String) {
         )
     }
 }
-
-private val COMPASS_LABELS = listOf(
-    R.string.compass_n, R.string.compass_ne, R.string.compass_e, R.string.compass_se,
-    R.string.compass_s, R.string.compass_sw, R.string.compass_w, R.string.compass_nw,
-)
-
-private val LINE_COLORS = listOf(
-    0xFF1565C0, 0xFFC62828, 0xFF2E7D32, 0xFF6A1B9A,
-    0xFFEF6C00, 0xFF00838F, 0xFFAD1457, 0xFF4E342E,
-    0xFF283593, 0xFF00897B, 0xFF9E9D24, 0xFFD84315,
-).map { it.toInt() }
-
-private fun lineColor(index: Int): Int = LINE_COLORS[index % LINE_COLORS.size]
