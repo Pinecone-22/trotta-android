@@ -7,6 +7,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,6 +40,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +63,8 @@ fun parseItalianDateTime(raw: String?): LocalDateTime? =
     raw?.trim()?.takeIf { it.isNotEmpty() }
         ?.let { runCatching { LocalDateTime.parse(it, ITALIAN_DATE) }.getOrNull() }
 
+// white navbar with the Trotta logo, like www.trotta.it; page title below,
+// closed by the brand red rule used across the site
 @Composable
 fun ScreenHeader(
     title: String,
@@ -67,34 +73,60 @@ fun ScreenHeader(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     Surface(
-        color = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (onBack != null) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (onBack != null) {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
+                    }
                 }
+                Image(
+                    painter = painterResource(R.drawable.trotta_logo),
+                    contentDescription = null,
+                    modifier = Modifier.height(26.dp),
+                )
+                Row(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                    content = actions,
+                )
             }
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp)) {
                 Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                 if (subtitle != null) {
                     Text(
                         subtitle,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically, content = actions)
+            HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.primary)
         }
     }
+}
+
+@Composable
+fun SourceCredit(modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
+    Text(
+        text = stringResource(R.string.source_credit),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier
+            .clickable { uriHandler.openUri("https://www.trotta.it") }
+            .padding(vertical = 2.dp),
+    )
 }
 
 @Composable
@@ -106,7 +138,7 @@ fun StatusChip(status: TicketStatus) {
         TicketStatus.EXPIRED -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
         TicketStatus.UNKNOWN -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
     }
-    Surface(color = background, contentColor = foreground, shape = RoundedCornerShape(999.dp)) {
+    Surface(color = background, contentColor = foreground, shape = RoundedCornerShape(3.dp)) {
         Text(
             text = stringResource(status.labelRes),
             style = MaterialTheme.typography.labelMedium,
@@ -173,7 +205,7 @@ fun TicketCard(
 ) {
     val remaining = if (ticket.status == TicketStatus.ACTIVE) rememberRemaining(ticket.validTo) else null
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    TrottaCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -214,7 +246,7 @@ fun TicketCard(
 
             if (onActivate != null) {
                 Spacer(Modifier.height(2.dp))
-                Button(onClick = onActivate, modifier = Modifier.fillMaxWidth()) {
+                TrottaButton(onClick = onActivate, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.action_validate_on_bus))

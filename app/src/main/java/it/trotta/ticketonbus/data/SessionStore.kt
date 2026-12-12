@@ -27,6 +27,19 @@ class SessionStore(context: Context) : CookieJar {
         get() = prefs.getString(KEY_EMAIL, null)
         set(value) = prefs.edit().putString(KEY_EMAIL, value).apply()
 
+    /**
+     * Saved password for the "ricorda password" checkbox. Kept in the same
+     * EncryptedSharedPreferences file as the session cookies (AES256, Keystore
+     * master key), so it is never on disk in the clear.
+     */
+    var savedPassword: String?
+        get() = prefs.getString(KEY_PASSWORD, null)
+        set(value) = prefs.edit().putString(KEY_PASSWORD, value).apply()
+
+    var rememberPassword: Boolean
+        get() = prefs.getBoolean(KEY_REMEMBER_PW, true)
+        set(value) = prefs.edit().putBoolean(KEY_REMEMBER_PW, value).apply()
+
     var googleAccount: GoogleAccount?
         get() {
             val id = prefs.getString(KEY_GOOGLE_ID, null) ?: return null
@@ -145,6 +158,8 @@ class SessionStore(context: Context) : CookieJar {
         const val KEY_COOKIES = "cookies"
         const val KEY_TENANT = "tenant"
         const val KEY_EMAIL = "email"
+        const val KEY_PASSWORD = "password"
+        const val KEY_REMEMBER_PW = "remember_password"
         const val KEY_GOOGLE_ID = "google_id"
         const val KEY_GOOGLE_EMAIL = "google_email"
         const val KEY_GOOGLE_NAME = "google_name"

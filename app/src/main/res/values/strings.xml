@@ -8,7 +8,7 @@
     <string name="about_sources_title">Where the data comes from</string>
     <string name="about_sources_body">Lines, stops and departure times are read from the official Trotta Bus pages and PDFs when they are loaded. Stop coordinates come from OpenStreetMap contributors (ODbL), with Google Maps used for directions. Tickets are issued and validated by Trotta Bus Services S.p.A. on ticketonbus.trotta.it.</string>
     <string name="about_estimates_title">Estimated times</string>
-    <string name="about_estimates_body">For Fiumicino the operator publishes departure times from the terminus only. Passage times shown as "estimated" are calculated from those departures along the route and are not official.</string>
+    <string name="about_estimates_body">For Fiumicino the operator publishes departure times from the terminus only. Passage times shown as \"estimated\" are calculated from those departures along the route and are not official.</string>
     <string name="about_trademark">Trotta Bus, Ticket on Bus and the operator\'s marks belong to their owners and are used here only to describe the service.</string>
     <string name="about_version">Version %1$s</string>
     <string name="language_title">Language</string>
@@ -20,7 +20,7 @@
     <string name="action_show">Show</string>
     <string name="action_hide">Hide</string>
     <string name="action_sign_in">Sign in</string>
-    <string name="login_privacy">Credentials are sent only to ticketonbus.trotta.it and kept in memory for the session. The app never stores your password.</string>
+    <string name="login_privacy">Credentials are sent only to ticketonbus.trotta.it. Your password is never stored unless you tick \"Remember password\"; then it is kept encrypted on this device only.</string>
     <string name="transit_guest">Stops and lines (no sign-in)</string>
     <string name="home_title">Account</string>
     <string name="home_greeting">Hi %1$s</string>
@@ -178,6 +178,8 @@
     <string name="compass_nw">north-west</string>
     <string name="dialog_sign_out_title">Sign out?</string>
     <string name="dialog_sign_out_body">You will need to sign in again to see your tickets.</string>
+    <string name="source_credit">Official timetables – www.trotta.it</string>
+    <string name="login_remember_password">Remember password</string>
     <string name="action_check_live_times">Check the real time on Google Maps</string>
     <plurals name="n_tickets">
         <item quantity="one">%1$d ticket</item>

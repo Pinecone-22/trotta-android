@@ -42,12 +42,14 @@ import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -66,6 +68,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -194,13 +197,20 @@ private fun BottomNav(current: Screen, loggedIn: Boolean, onSelect: (Screen) -> 
         add(Item(Screen.TRANSIT, Icons.Filled.Place, stringResource(R.string.nav_transit)))
         add(Item(Screen.INFO, Icons.Filled.Info, stringResource(R.string.nav_info)))
     }
-    NavigationBar {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
         items.forEach { item ->
             NavigationBarItem(
                 selected = current == item.screen,
                 onClick = { onSelect(item.screen) },
                 icon = { Icon(item.icon, contentDescription = item.label) },
                 label = { Text(item.label, maxLines = 1) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                    indicatorColor = MaterialTheme.colorScheme.primary,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurface,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
             )
         }
     }
@@ -209,8 +219,10 @@ private fun BottomNav(current: Screen, loggedIn: Boolean, onSelect: (Screen) -> 
 @Composable
 private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> Unit) {
     var email by rememberSaveable { mutableStateOf(state.lastEmail.orEmpty()) }
-    // deliberately not rememberSaveable: saved state can outlive the screen, a password must not
-    var password by remember { mutableStateOf("") }
+    // not rememberSaveable: saved state can outlive the screen. A remembered password comes from
+    // the encrypted session store instead, and only when the user ticked "remember".
+    var password by remember { mutableStateOf(state.savedPassword.orEmpty()) }
+    var rememberPw by rememberSaveable { mutableStateOf(state.rememberPassword) }
     var revealPassword by rememberSaveable { mutableStateOf(false) }
     var tenant by rememberSaveable { mutableStateOf(state.tenant.name) }
 
@@ -259,6 +271,7 @@ private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) ->
                 leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth(),
+                shape = RectangleShape,
             )
 
             OutlinedTextField(
@@ -282,12 +295,23 @@ private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) ->
                     }
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { if (!state.busy) vm.login(email, password) }),
+                keyboardActions = KeyboardActions(onDone = { if (!state.busy) vm.login(email, password, rememberPw) }),
                 modifier = Modifier.fillMaxWidth(),
+                shape = RectangleShape,
             )
 
-            Button(
-                onClick = { vm.login(email, password) },
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = { rememberPw = !rememberPw }),
+            ) {
+                Checkbox(checked = rememberPw, onCheckedChange = { rememberPw = it })
+                Text(stringResource(R.string.login_remember_password), style = MaterialTheme.typography.bodyMedium)
+            }
+
+            TrottaButton(
+                onClick = { vm.login(email, password, rememberPw) },
                 enabled = !state.busy,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -296,7 +320,7 @@ private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) ->
 
             WarningBanner(stringResource(R.string.login_privacy))
 
-            OutlinedButton(onClick = { vm.go(Screen.TRANSIT) }, modifier = Modifier.fillMaxWidth()) {
+            TrottaOutlineButton(onClick = { vm.go(Screen.TRANSIT) }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.transit_guest))
             }
             TextButton(onClick = { vm.go(Screen.INFO) }, modifier = Modifier.fillMaxWidth()) {
@@ -343,11 +367,16 @@ private fun HomeScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> 
             },
         )
 
+TrottaHero(
+            title = stringResource(R.string.app_operator),
+            subtitle = stringResource(R.string.home_title),
+        )
+
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -435,7 +464,7 @@ private fun StatBlock(label: String, value: String) {
 
 @Composable
 private fun ActionTile(title: String, subtitle: String, onClick: () -> Unit) {
-    Card(
+    TrottaCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
@@ -481,7 +510,7 @@ private fun BuyScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> U
                 style = MaterialTheme.typography.bodyMedium,
             )
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -536,7 +565,7 @@ private fun BuyScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> U
                 }
             }
 
-            Button(
+            TrottaButton(
                 onClick = { vm.reserve(count) { handoff -> onOpenUrl(handoff.url) } },
                 enabled = !state.busy,
                 modifier = Modifier.fillMaxWidth(),
@@ -635,7 +664,8 @@ private fun VehicleCodeDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { if (bus.isNotBlank()) onConfirm(bus) }),
                     modifier = Modifier.fillMaxWidth(),
-                )
+                shape = RectangleShape,
+            )
                 Text(
                     stringResource(R.string.dialog_validate_hint),
                     style = MaterialTheme.typography.bodySmall,
@@ -734,7 +764,7 @@ private fun CartScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) -> 
 
 @Composable
 private fun CartCard(item: CartItem, onOpenUrl: (String) -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    TrottaCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -761,11 +791,11 @@ private fun CartCard(item: CartItem, onOpenUrl: (String) -> Unit) {
                 )
             }
             if (item.payment != null) {
-                Button(onClick = { onOpenUrl(item.payment.url) }, modifier = Modifier.fillMaxWidth()) {
+                TrottaButton(onClick = { onOpenUrl(item.payment.url) }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.action_pay_nexi))
                 }
             } else {
-                OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
+                TrottaOutlineButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.cart_pay_unavailable))
                 }
             }
@@ -788,7 +818,7 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         stringResource(R.string.app_name),
@@ -804,7 +834,7 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         stringResource(R.string.about_disclaimer_title),
@@ -817,7 +847,7 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         stringResource(R.string.about_google_title),
@@ -829,7 +859,7 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         stringResource(R.string.language_title),
@@ -849,7 +879,7 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         stringResource(R.string.about_sources_title),
@@ -857,10 +887,11 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(stringResource(R.string.about_sources_body), style = MaterialTheme.typography.bodySmall)
+                    SourceCredit()
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            TrottaCard(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         stringResource(R.string.about_estimates_title),
@@ -875,6 +906,8 @@ private fun InfoScreen(state: UiState, vm: AppViewModel, onChangeLanguage: (AppL
                     )
                 }
             }
+
+            TrottaFooter()
         }
     }
 }
@@ -888,7 +921,7 @@ private fun GoogleBlock(state: UiState, vm: AppViewModel, compact: Boolean = fal
     }
     val account = state.googleAccount
     if (account == null) {
-        OutlinedButton(
+        TrottaOutlineButton(
             onClick = { vm.googleSignIn(context) },
             enabled = !state.busy,
             modifier = Modifier.fillMaxWidth(),
@@ -896,7 +929,7 @@ private fun GoogleBlock(state: UiState, vm: AppViewModel, compact: Boolean = fal
             Text(stringResource(R.string.google_sign_in))
         }
     } else {
-        Card(modifier = Modifier.fillMaxWidth()) {
+        TrottaCard(modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -938,7 +971,7 @@ internal fun SelectableChip(label: String, selected: Boolean, onClick: () -> Uni
         } else {
             MaterialTheme.colorScheme.onSurfaceVariant
         },
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(3.dp),
         modifier = Modifier.clickable(onClick = onClick),
     ) {
         Text(

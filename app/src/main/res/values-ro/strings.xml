@@ -8,7 +8,7 @@
     <string name="about_sources_title">De unde vin datele</string>
     <string name="about_sources_body">Liniile, stațiile și orele de plecare sunt citite din paginile și PDF-urile oficiale Trotta Bus la încărcare. Coordonatele stațiilor provin de la OpenStreetMap contributors (ODbL), iar Google Maps este folosit pentru indicații. Biletele sunt emise și validate de Trotta Bus Services S.p.A. pe ticketonbus.trotta.it.</string>
     <string name="about_estimates_title">Ore estimate</string>
-    <string name="about_estimates_body">Pentru Fiumicino operatorul publică doar plecările de la capăt. Orele marcate "estimat" sunt calculate din acele plecări de-a lungul traseului și nu sunt oficiale.</string>
+    <string name="about_estimates_body">Pentru Fiumicino operatorul publică doar plecările de la capăt. Orele marcate \"estimat\" sunt calculate din acele plecări de-a lungul traseului și nu sunt oficiale.</string>
     <string name="about_trademark">Trotta Bus, Ticket on Bus și mărcile operatorului aparțin deținătorilor lor și sunt folosite aici doar pentru a descrie serviciul.</string>
     <string name="about_version">Versiunea %1$s</string>
     <string name="language_title">Limbă</string>
@@ -20,7 +20,7 @@
     <string name="action_show">Arată</string>
     <string name="action_hide">Ascunde</string>
     <string name="action_sign_in">Autentificare</string>
-    <string name="login_privacy">Datele de acces sunt trimise doar către ticketonbus.trotta.it și păstrate în memorie pe durata sesiunii. Aplicația nu salvează parola.</string>
+    <string name="login_privacy">Datele de acces sunt trimise doar către ticketonbus.trotta.it. Parola nu este salvată decât dacă bifezi \"Ține minte parola\"; atunci rămâne criptată doar pe acest dispozitiv.</string>
     <string name="transit_guest">Stații și linii (fără cont)</string>
     <string name="home_title">Cont</string>
     <string name="home_greeting">Salut %1$s</string>
@@ -178,6 +178,8 @@
     <string name="compass_nw">nord-vest</string>
     <string name="dialog_sign_out_title">Te deconectezi?</string>
     <string name="dialog_sign_out_body">Va trebui să te autentifici din nou pentru a-ți vedea biletele.</string>
+    <string name="source_credit">Orare oficiale – www.trotta.it</string>
+    <string name="login_remember_password">Ține minte parola</string>
     <string name="action_check_live_times">Verifică ora reală pe Google Maps</string>
     <plurals name="n_tickets">
         <item quantity="one">%1$d bilet</item>

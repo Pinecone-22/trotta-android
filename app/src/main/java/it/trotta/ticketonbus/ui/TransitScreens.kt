@@ -58,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -204,7 +205,7 @@ private fun NearbyScreen(state: TransitUiState, vm: TransitViewModel, onExit: ()
                     Text(stringResource(R.string.transit_locating), style = MaterialTheme.typography.bodyMedium)
                 }
 
-                state.location == null -> Card(modifier = Modifier.fillMaxWidth()) {
+                state.location == null -> TrottaCard(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             stringResource(R.string.transit_nearby),
@@ -222,12 +223,12 @@ private fun NearbyScreen(state: TransitUiState, vm: TransitViewModel, onExit: ()
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Button(onClick = { vm.requestLocation() }, modifier = Modifier.fillMaxWidth()) {
+                        TrottaButton(onClick = { vm.requestLocation() }, modifier = Modifier.fillMaxWidth()) {
                             Icon(Icons.Filled.LocationOn, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.action_use_location))
                         }
-                        OutlinedButton(onClick = { vm.go(TransitScreen.STOPS) }, modifier = Modifier.fillMaxWidth()) {
+                        TrottaOutlineButton(onClick = { vm.go(TransitScreen.STOPS) }, modifier = Modifier.fillMaxWidth()) {
                             val count = network?.stops?.size ?: 0
                             Text(pluralStringResource(R.plurals.n_stops, count, count))
                         }
@@ -285,10 +286,10 @@ private fun NetworkPicker(state: TransitUiState, vm: TransitViewModel) {
 @Composable
 private fun QuickActions(vm: TransitViewModel) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { vm.go(TransitScreen.STOPS) }, modifier = Modifier.weight(1f)) {
+        TrottaOutlineButton(onClick = { vm.go(TransitScreen.STOPS) }, modifier = Modifier.weight(1f)) {
             Text(stringResource(R.string.action_search_stops))
         }
-        OutlinedButton(onClick = { vm.go(TransitScreen.LINES) }, modifier = Modifier.weight(1f)) {
+        TrottaOutlineButton(onClick = { vm.go(TransitScreen.LINES) }, modifier = Modifier.weight(1f)) {
             Text(stringResource(R.string.action_lines_times))
         }
     }
@@ -318,6 +319,7 @@ private fun StopsScreen(state: TransitUiState, vm: TransitViewModel) {
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
+                shape = RectangleShape,
             )
             Text(
                 pluralStringResource(R.plurals.n_stops, results.size, results.size),
@@ -354,7 +356,7 @@ private fun StopRow(
     nowMinutes: Int,
     onClick: () -> Unit,
 ) {
-    Card(modifier = Modifier
+    TrottaCard(modifier = Modifier
         .fillMaxWidth()
         .clickable(onClick = onClick)) {
         Row(
@@ -389,7 +391,7 @@ private fun NextBusChip(departure: Departure) {
     Surface(
         color = MaterialTheme.colorScheme.tertiaryContainer,
         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(3.dp),
     ) {
         Text(
             text = buildString {
@@ -577,13 +579,14 @@ private fun StopDetailScreen(state: TransitUiState, vm: TransitViewModel, onOpen
             lines.forEach { line ->
                 LineTimesCard(line, stop) { vm.openLine(line.id) }
             }
+            SourceCredit()
         }
     }
 }
 
 @Composable
 private fun DepartureRow(departure: Departure, nowMinutes: Int) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    TrottaCard(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -641,7 +644,7 @@ private fun countdownLabel(time: String, dayOffset: Int, nowMinutes: Int): Strin
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LineTimesCard(line: TransitLine, stop: TransitStop, onOpenLine: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    TrottaCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -706,6 +709,7 @@ private fun LinesScreen(state: TransitUiState, vm: TransitViewModel) {
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
+                shape = RectangleShape,
             )
             if (lines.isEmpty()) EmptyState(stringResource(R.string.lines_none))
             lines.forEach { line ->
@@ -722,7 +726,7 @@ private fun LineSummaryCard(line: TransitLine, onClick: () -> Unit) {
     val days = line.services.flatMap { it.runsOn }.distinct()
     val seasons = line.services.map { it.season }.distinct()
     val first = line.services.firstOrNull()
-    Card(modifier = Modifier
+    TrottaCard(modifier = Modifier
         .fillMaxWidth()
         .clickable(onClick = onClick)) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -820,6 +824,7 @@ private fun LineDetailScreen(state: TransitUiState, vm: TransitViewModel) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             line.services.forEach { service -> ServiceCard(service, vm) }
+            SourceCredit()
         }
     }
 }
@@ -827,7 +832,7 @@ private fun LineDetailScreen(state: TransitUiState, vm: TransitViewModel) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ServiceCard(service: TransitService, vm: TransitViewModel) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    TrottaCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 service.runsOn.forEach { LineChip(stringResource(it.labelRes)) }
@@ -972,7 +977,7 @@ private fun MapScreen(state: TransitUiState, vm: TransitViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
-                Button(onClick = { vm.requestLocation() }) {
+                TrottaButton(onClick = { vm.requestLocation() }) {
                     Text(stringResource(R.string.action_use_location))
                 }
             }
@@ -985,7 +990,7 @@ private fun LineChip(label: String) {
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(3.dp),
     ) {
         Text(
             label,
@@ -1001,7 +1006,7 @@ private fun EstimatedChip() {
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant,
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(3.dp),
     ) {
         Text(
             stringResource(R.string.chip_estimated),
@@ -1016,7 +1021,7 @@ private fun OfficialChip() {
     Surface(
         color = MaterialTheme.colorScheme.tertiaryContainer,
         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(3.dp),
     ) {
         Text(
             stringResource(R.string.chip_official),
@@ -1031,7 +1036,7 @@ private fun ChipWarning(label: String) {
     Surface(
         color = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(3.dp),
     ) {
         Text(
             label,

@@ -8,7 +8,7 @@
     <string name="about_sources_title">Woher die Daten kommen</string>
     <string name="about_sources_body">Linien, Haltestellen und Abfahrtszeiten werden beim Laden aus den offiziellen Trotta-Bus-Seiten und -PDFs gelesen. Haltestellenkoordinaten stammen von OpenStreetMap contributors (ODbL), Google Maps wird für die Routenführung genutzt. Tickets werden von Trotta Bus Services S.p.A. auf ticketonbus.trotta.it ausgegeben und entwertet.</string>
     <string name="about_estimates_title">Geschätzte Zeiten</string>
-    <string name="about_estimates_body">Für Fiumicino veröffentlicht der Betreiber nur Abfahrtszeiten ab der Endhaltestelle. Als "geschätzt" markierte Zeiten werden daraus entlang der Strecke berechnet und sind nicht offiziell.</string>
+    <string name="about_estimates_body">Für Fiumicino veröffentlicht der Betreiber nur Abfahrtszeiten ab der Endhaltestelle. Als \"geschätzt\" markierte Zeiten werden daraus entlang der Strecke berechnet und sind nicht offiziell.</string>
     <string name="about_trademark">Trotta Bus, Ticket on Bus und die Marken des Betreibers gehören ihren Inhabern und dienen hier nur der Beschreibung des Angebots.</string>
     <string name="about_version">Version %1$s</string>
     <string name="language_title">Sprache</string>
@@ -20,7 +20,7 @@
     <string name="action_show">Anzeigen</string>
     <string name="action_hide">Verbergen</string>
     <string name="action_sign_in">Anmelden</string>
-    <string name="login_privacy">Zugangsdaten gehen nur an ticketonbus.trotta.it und bleiben für die Sitzung im Speicher. Die App speichert Ihr Passwort nicht.</string>
+    <string name="login_privacy">Die Zugangsdaten gehen nur an ticketonbus.trotta.it. Das Passwort wird nicht gespeichert, außer Sie aktivieren \"Passwort merken\"; dann bleibt es verschlüsselt nur auf diesem Gerät.</string>
     <string name="transit_guest">Haltestellen und Linien (ohne Anmeldung)</string>
     <string name="home_title">Konto</string>
     <string name="home_greeting">Hallo %1$s</string>
@@ -178,6 +178,8 @@
     <string name="compass_nw">Nordwesten</string>
     <string name="dialog_sign_out_title">Abmelden?</string>
     <string name="dialog_sign_out_body">Zum Anzeigen der Tickets ist eine erneute Anmeldung nötig.</string>
+    <string name="source_credit">Offizielle Fahrpläne – www.trotta.it</string>
+    <string name="login_remember_password">Passwort merken</string>
     <string name="action_check_live_times">Echtzeit auf Google Maps prüfen</string>
     <plurals name="n_tickets">
         <item quantity="one">%1$d Ticket</item>

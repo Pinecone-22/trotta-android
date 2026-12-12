@@ -8,7 +8,7 @@
     <string name="about_sources_title">D\'où viennent les données</string>
     <string name="about_sources_body">Les lignes, arrêts et horaires de départ sont lus depuis les pages et PDF officiels Trotta Bus lors de leur chargement. Les coordonnées des arrêts proviennent d\'OpenStreetMap contributors (ODbL), Google Maps servant aux itinéraires. Les billets sont émis et validés par Trotta Bus Services S.p.A. sur ticketonbus.trotta.it.</string>
     <string name="about_estimates_title">Horaires estimés</string>
-    <string name="about_estimates_body">Pour Fiumicino, l\'exploitant ne publie que les départs depuis le terminus. Les horaires indiqués comme "estimés" sont calculés à partir de ces départs le long du parcours et ne sont pas officiels.</string>
+    <string name="about_estimates_body">Pour Fiumicino, l\'exploitant ne publie que les départs depuis le terminus. Les horaires indiqués comme \"estimés\" sont calculés à partir de ces départs le long du parcours et ne sont pas officiels.</string>
     <string name="about_trademark">Trotta Bus, Ticket on Bus et les marques de l\'exploitant appartiennent à leurs titulaires et ne servent ici qu\'à décrire le service.</string>
     <string name="about_version">Version %1$s</string>
     <string name="language_title">Langue</string>
@@ -20,7 +20,7 @@
     <string name="action_show">Afficher</string>
     <string name="action_hide">Masquer</string>
     <string name="action_sign_in">Se connecter</string>
-    <string name="login_privacy">Les identifiants sont envoyés uniquement à ticketonbus.trotta.it et gardés en mémoire le temps de la session. L\'app ne stocke jamais votre mot de passe.</string>
+    <string name="login_privacy">Les identifiants sont envoyés uniquement à ticketonbus.trotta.it. Le mot de passe n\'est pas conservé sauf si vous cochez \"Mémoriser le mot de passe\" : il reste alors chiffré sur cet appareil seulement.</string>
     <string name="transit_guest">Arrêts et lignes (sans compte)</string>
     <string name="home_title">Compte</string>
     <string name="home_greeting">Bonjour %1$s</string>
@@ -178,6 +178,8 @@
     <string name="compass_nw">nord-ouest</string>
     <string name="dialog_sign_out_title">Se déconnecter ?</string>
     <string name="dialog_sign_out_body">Vous devrez vous reconnecter pour voir vos billets.</string>
+    <string name="source_credit">Horaires officiels – www.trotta.it</string>
+    <string name="login_remember_password">Mémoriser le mot de passe</string>
     <string name="action_check_live_times">Vérifier l\'horaire réel sur Google Maps</string>
     <plurals name="n_tickets">
         <item quantity="one">%1$d billet</item>

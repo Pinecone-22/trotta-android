@@ -36,6 +36,8 @@ data class UiState(
     val message: UiMessage? = null,
     val error: UiMessage? = null,
     val lastEmail: String? = null,
+    val savedPassword: String? = null,
+    val rememberPassword: Boolean = false,
     val loaded: Boolean = false,
     val language: AppLanguage = AppLanguage.SYSTEM,
 
@@ -52,6 +54,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         UiState(
             tenant = session.tenant,
             lastEmail = session.lastEmail,
+            savedPassword = if (session.rememberPassword) session.savedPassword else null,
+            rememberPassword = session.rememberPassword,
             language = AppLanguage.fromTag(prefs.language),
             googleAccount = session.googleAccount,
         ),
@@ -81,7 +85,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun login(email: String, password: String) = viewModelScope.launch {
+    fun login(email: String, password: String, rememberPassword: Boolean = true) = viewModelScope.launch {
         if (email.isBlank() || password.isBlank()) {
             _state.update { it.copy(error = UiMessage.Res(R.string.msg_login_missing)) }
             return@launch
@@ -93,6 +97,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 _state.update {
                     it.copy(account = account, screen = Screen.HOME, busy = false, lastEmail = email.trim())
                 }
+                // "ricorda password": keep it (or drop it) according to the checkbox,
+                // inside the same encrypted prefs file as the session cookies
+                session.rememberPassword = rememberPassword
+                session.savedPassword = if (rememberPassword) password else null
                 refresh(showSpinner = false)
             }
             .onFailure { e -> _state.update { it.copy(busy = false, error = describe(e)) } }

@@ -8,7 +8,7 @@
     <string name="about_sources_title">Da dove arrivano i dati</string>
     <string name="about_sources_body">Linee, fermate e orari di partenza vengono letti dalle pagine e dai PDF ufficiali Trotta Bus quando vengono caricati. Le coordinate delle fermate provengono da OpenStreetMap contributors (ODbL), mentre Google Maps è usato per le indicazioni. I ticket sono emessi e validati da Trotta Bus Services S.p.A. su ticketonbus.trotta.it.</string>
     <string name="about_estimates_title">Orari stimati</string>
-    <string name="about_estimates_body">Per Fiumicino il gestore pubblica solo gli orari di partenza dal capolinea. Gli orari indicati come "stimati" sono calcolati da quelle partenze lungo il percorso e non sono ufficiali.</string>
+    <string name="about_estimates_body">Per Fiumicino il gestore pubblica solo gli orari di partenza dal capolinea. Gli orari indicati come \"stimati\" sono calcolati da quelle partenze lungo il percorso e non sono ufficiali.</string>
     <string name="about_trademark">Trotta Bus, Ticket on Bus e i marchi del gestore appartengono ai rispettivi titolari e sono usati qui solo per descrivere il servizio.</string>
     <string name="about_version">Versione %1$s</string>
     <string name="language_title">Lingua</string>
@@ -20,7 +20,7 @@
     <string name="action_show">Mostra</string>
     <string name="action_hide">Nascondi</string>
     <string name="action_sign_in">Accedi</string>
-    <string name="login_privacy">Le credenziali vengono inviate solo a ticketonbus.trotta.it e restano in memoria per la sessione. L\'app non salva la password.</string>
+    <string name="login_privacy">Le credenziali vengono inviate solo a ticketonbus.trotta.it. La password non viene salvata, a meno che tu non spunti \"Ricorda la password\": in tal caso resta cifrata solo su questo dispositivo.</string>
     <string name="transit_guest">Fermate e linee (senza login)</string>
     <string name="home_title">Area riservata</string>
     <string name="home_greeting">Ciao %1$s</string>
@@ -178,6 +178,8 @@
     <string name="compass_nw">nord-ovest</string>
     <string name="dialog_sign_out_title">Uscire?</string>
     <string name="dialog_sign_out_body">Dovrai accedere di nuovo per vedere i tuoi ticket.</string>
+    <string name="source_credit">Orari ufficiali – www.trotta.it</string>
+    <string name="login_remember_password">Ricorda la password</string>
     <string name="action_check_live_times">Controlla l\'orario reale su Google Maps</string>
     <plurals name="n_tickets">
         <item quantity="one">%1$d ticket</item>

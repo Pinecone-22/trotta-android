@@ -89,18 +89,18 @@ S = {
     "action_hide": ("Hide", "Nascondi", "Ocultar", "Masquer", "Verbergen", "Ascunde"),
     "action_sign_in": ("Sign in", "Accedi", "Iniciar sesión", "Se connecter", "Anmelden", "Autentificare"),
     "login_privacy": (
-        "Credentials are sent only to ticketonbus.trotta.it and kept in memory for the session. "
-        "The app never stores your password.",
-        "Le credenziali vengono inviate solo a ticketonbus.trotta.it e restano in memoria per la sessione. "
-        "L'app non salva la password.",
-        "Las credenciales se envían solo a ticketonbus.trotta.it y se mantienen en memoria durante la sesión. "
-        "La app no guarda tu contraseña.",
-        "Les identifiants sont envoyés uniquement à ticketonbus.trotta.it et gardés en mémoire le temps de la "
-        "session. L'app ne stocke jamais votre mot de passe.",
-        "Zugangsdaten gehen nur an ticketonbus.trotta.it und bleiben für die Sitzung im Speicher. "
-        "Die App speichert Ihr Passwort nicht.",
-        "Datele de acces sunt trimise doar către ticketonbus.trotta.it și păstrate în memorie pe durata "
-        "sesiunii. Aplicația nu salvează parola."),
+        "Credentials are sent only to ticketonbus.trotta.it. Your password is never stored unless you "
+        "tick \"Remember password\"; then it is kept encrypted on this device only.",
+        "Le credenziali vengono inviate solo a ticketonbus.trotta.it. La password non viene salvata, a meno "
+        "che tu non spunti \"Ricorda la password\": in tal caso resta cifrata solo su questo dispositivo.",
+        "Las credenciales se envían solo a ticketonbus.trotta.it. La contraseña no se guarda salvo que marques "
+        "\"Recordar contraseña\"; entonces queda cifrada solo en este dispositivo.",
+        "Les identifiants sont envoyés uniquement à ticketonbus.trotta.it. Le mot de passe n'est pas conservé "
+        "sauf si vous cochez \"Mémoriser le mot de passe\" : il reste alors chiffré sur cet appareil seulement.",
+        "Die Zugangsdaten gehen nur an ticketonbus.trotta.it. Das Passwort wird nicht gespeichert, außer Sie "
+        "aktivieren \"Passwort merken\"; dann bleibt es verschlüsselt nur auf diesem Gerät.",
+        "Datele de acces sunt trimise doar către ticketonbus.trotta.it. Parola nu este salvată decât dacă "
+        "bifezi \"Ține minte parola\"; atunci rămâne criptată doar pe acest dispozitiv."),
     "transit_guest": ("Stops and lines (no sign-in)", "Fermate e linee (senza login)",
                       "Paradas y líneas (sin cuenta)", "Arrêts et lignes (sans compte)",
                       "Haltestellen und Linien (ohne Anmeldung)", "Stații și linii (fără cont)"),
@@ -537,6 +537,11 @@ S.update({
         "Vous devrez vous reconnecter pour voir vos billets.",
         "Zum Anzeigen der Tickets ist eine erneute Anmeldung nötig.",
         "Va trebui să te autentifici din nou pentru a-ți vedea biletele."),
+    "source_credit": ("Official timetables – www.trotta.it", "Orari ufficiali – www.trotta.it",
+                      "Horarios oficiales – www.trotta.it", "Horaires officiels – www.trotta.it",
+                      "Offizielle Fahrpläne – www.trotta.it", "Orare oficiale – www.trotta.it"),
+    "login_remember_password": ("Remember password", "Ricorda la password", "Recordar contraseña",
+                                "Mémoriser le mot de passe", "Passwort merken", "Ține minte parola"),
     "action_check_live_times": (
         "Check the real time on Google Maps",
         "Controlla l'orario reale su Google Maps",
@@ -569,7 +574,8 @@ LANGS = ["", "-it", "-es", "-fr", "-de", "-ro"]
 MANY_LANGS = {"-it", "-es", "-fr"}
 
 def esc(text):
-    text = text.replace("'", "\\'")
+    # Android drops unescaped double quotes from string resources, so escape both kinds
+    text = text.replace("'", "\\'").replace('"', '\\"')
     return sx.escape(text)
 
 def main():
