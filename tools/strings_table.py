@@ -540,64 +540,6 @@ S.update({
         "Site-ul nu a acceptat cererea. Verifică adresa de e-mail și încearcă din nou."),
 })
 
-S.update({
-    "tile_account": ("My account", "Il mio account", "Mi cuenta", "Mon compte", "Mein Konto", "Contul meu"),
-    "tile_account_sub": ("Your details and password", "I tuoi dati e la password", "Tus datos y la contraseña",
-                         "Vos données et le mot de passe", "Deine Daten und das Passwort",
-                         "Datele și parola ta"),
-    "account_title": ("My account", "Il mio account", "Mi cuenta", "Mon compte", "Mein Konto", "Contul meu"),
-    "account_name": ("Name", "Nome", "Nombre", "Nom", "Name", "Nume"),
-    "account_email": ("E-mail", "E-mail", "Correo electrónico", "E-mail", "E-Mail", "E-mail"),
-    "account_service": ("Service", "Servizio", "Servicio", "Service", "Dienst", "Serviciu"),
-    "account_password_title": ("Password", "Password", "Contraseña", "Mot de passe", "Passwort", "Parolă"),
-    "account_change_password": ("Change password", "Cambia password", "Cambiar contraseña",
-                                "Changer le mot de passe", "Passwort ändern", "Schimbă parola"),
-    "account_change_password_body": (
-        "The site does not allow changing it from the app. We ask it to e-mail a link for choosing a new one "
-        "to the address of your account.",
-        "Il sito non permette di cambiarla dall'app. Chiediamo che ti invii un collegamento per sceglierne "
-        "una nuova all'indirizzo del tuo account.",
-        "El sitio no permite cambiarla desde la app. Pedimos que envíe un enlace para elegir una nueva a la "
-        "dirección de tu cuenta.",
-        "Le site ne permet pas de le changer depuis l'application. Nous demandons l'envoi d'un lien pour en "
-        "choisir un nouveau à l'adresse de votre compte.",
-        "Die Website erlaubt das nicht aus der App. Wir lassen dir einen Link zum Festlegen eines neuen "
-        "Passworts an die Adresse deines Kontos senden.",
-        "Site-ul nu permite schimbarea ei din aplicație. Cerem să îți trimită un link pentru a alege una "
-        "nouă la adresa contului tău."),
-    "account_saved_password": (
-        "A password is saved, encrypted, on this device.",
-        "Una password è salvata, cifrata, su questo dispositivo.",
-        "Hay una contraseña guardada, cifrada, en este dispositivo.",
-        "Un mot de passe est enregistré, chiffré, sur cet appareil.",
-        "Auf diesem Gerät ist ein Passwort verschlüsselt gespeichert.",
-        "O parolă este salvată, criptată, pe acest dispozitiv."),
-    "account_forget_password": ("Forget the saved password", "Dimentica la password salvata",
-                                "Olvidar la contraseña guardada", "Oublier le mot de passe enregistré",
-                                "Gespeichertes Passwort vergessen", "Uită parola salvată"),
-    "msg_password_forgotten": ("Saved password removed.", "Password salvata rimossa.",
-                               "Contraseña guardada eliminada.", "Mot de passe enregistré supprimé.",
-                               "Gespeichertes Passwort entfernt.", "Parola salvată a fost ștearsă."),
-    "account_data_title": ("Your data", "I tuoi dati", "Tus datos", "Vos données", "Deine Daten",
-                           "Datele tale"),
-    "account_data_body": (
-        "The operator's site has no way to correct or delete an account. To change your name or delete the "
-        "account, write to Trotta Bus Services: we prepare the message for you.",
-        "Il sito del gestore non permette di correggere o cancellare un account. Per cambiare il nome o "
-        "cancellarlo scrivi a Trotta Bus Services: ti prepariamo noi il messaggio.",
-        "El sitio del operador no permite corregir ni eliminar una cuenta. Para cambiar el nombre o "
-        "eliminarla, escribe a Trotta Bus Services: te preparamos el mensaje.",
-        "Le site de l'exploitant ne permet pas de corriger ni de supprimer un compte. Pour changer le nom ou "
-        "le supprimer, écrivez à Trotta Bus Services : nous préparons le message.",
-        "Die Website des Betreibers bietet keine Möglichkeit, ein Konto zu korrigieren oder zu löschen. Um "
-        "den Namen zu ändern oder das Konto zu löschen, schreibe an Trotta Bus Services: wir bereiten die "
-        "Nachricht für dich vor.",
-        "Site-ul operatorului nu permite corectarea sau ștergerea unui cont. Pentru a schimba numele sau a-l "
-        "șterge, scrie la Trotta Bus Services: îți pregătim noi mesajul."),
-    "account_write_to_operator": ("Write to Trotta", "Scrivi a Trotta", "Escribir a Trotta",
-                                  "Écrire à Trotta", "An Trotta schreiben", "Scrie la Trotta"),
-})
-
 P = {
     "n_tickets": (
         ("%1$d ticket", "%1$d tickets"), ("%1$d ticket", "%1$d ticket"), ("%1$d billete", "%1$d billetes"),

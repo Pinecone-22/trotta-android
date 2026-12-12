@@ -72,11 +72,6 @@ class MainActivity : ComponentActivity() {
 
     private fun openExternally(url: String) {
         val uri = Uri.parse(url)
-        if (uri.scheme == "mailto") {
-            // a browser tab cannot handle mailto: hand it to the mail app
-            runCatching { startActivity(Intent(Intent.ACTION_SENDTO, uri)) }
-            return
-        }
         val opened = runCatching {
             CustomTabsIntent.Builder()
                 .setShowTitle(true)
