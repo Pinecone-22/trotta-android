@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class Screen { LOGIN, HOME, BUY, WALLET, HISTORY, CART, TRANSIT, INFO }
+enum class Screen { LOGIN, REGISTER, RESET, HOME, BUY, WALLET, HISTORY, CART, TRANSIT, INFO }
 
 data class UiState(
     val tenant: Tenant = Tenant.FIUMICINO,
@@ -98,6 +98,57 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 session.rememberPassword = rememberPassword
                 session.savedPassword = if (rememberPassword) password else null
                 refresh(showSpinner = false)
+            }
+            .onFailure { e -> _state.update { it.copy(busy = false, error = describe(e)) } }
+    }
+
+    /** Creates a customer account on the site; signs in if the site does so itself. */
+    fun register(firstName: String, lastName: String, email: String, password: String) =
+        viewModelScope.launch {
+            val tenant = _state.value.tenant
+            _state.update { it.copy(busy = true, error = null) }
+            runCatching { api.register(tenant, firstName, lastName, email, password) }
+                .onSuccess { reply ->
+                    val account = reply.account
+                    when {
+                        account != null -> {
+                            _state.update {
+                                it.copy(account = account, screen = Screen.HOME, busy = false, lastEmail = email.trim())
+                            }
+                            refresh(showSpinner = false)
+                        }
+                        reply.accepted -> _state.update {
+                            it.copy(
+                                screen = Screen.LOGIN, busy = false, lastEmail = email.trim(),
+                                message = reply.text?.take(SITE_TEXT_LIMIT)?.let(UiMessage::Raw)
+                                    ?: UiMessage.Res(R.string.msg_register_sent),
+                            )
+                        }
+                        else -> _state.update {
+                            it.copy(busy = false, error = UiMessage.Res(R.string.msg_register_failed))
+                        }
+                    }
+                }
+                .onFailure { e -> _state.update { it.copy(busy = false, error = describe(e)) } }
+        }
+
+    /** Asks the site to e-mail a link for choosing a new password. */
+    fun requestPasswordReset(email: String) = viewModelScope.launch {
+        val tenant = _state.value.tenant
+        _state.update { it.copy(busy = true, error = null) }
+        runCatching { api.requestPasswordReset(tenant, email) }
+            .onSuccess { reply ->
+                if (reply.accepted) {
+                    _state.update {
+                        it.copy(
+                            screen = Screen.LOGIN, busy = false, lastEmail = email.trim(),
+                            message = reply.text?.take(SITE_TEXT_LIMIT)?.let(UiMessage::Raw)
+                                ?: UiMessage.Res(R.string.msg_reset_sent),
+                        )
+                    }
+                } else {
+                    _state.update { it.copy(busy = false, error = UiMessage.Res(R.string.msg_reset_failed)) }
+                }
             }
             .onFailure { e -> _state.update { it.copy(busy = false, error = describe(e)) } }
     }
@@ -215,6 +266,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** A page of the operator's site for the current service, e.g. the privacy notice. */
+    fun siteUrl(page: String): String = api.pageUrl(_state.value.tenant, page)
+
     fun printUrl(guid: String): String = api.printUrl(_state.value.tenant, guid)
 
     fun consumeAlert() = _state.update { it.copy(message = null, error = null) }
@@ -225,6 +279,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         is IllegalArgumentException ->
             e.message?.takeIf { it.isNotBlank() }?.let(UiMessage::Raw) ?: networkFailure()
         else -> networkFailure()
+    }
+
+    private companion object {
+        /** Longest piece of the site's own (Italian) text worth showing in a snackbar. */
+        const val SITE_TEXT_LIMIT = 280
     }
 
     private fun networkFailure() = UiMessage.Res(R.string.msg_network_error)

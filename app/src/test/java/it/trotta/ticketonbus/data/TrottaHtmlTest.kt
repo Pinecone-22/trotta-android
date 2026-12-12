@@ -162,6 +162,43 @@ class TrottaHtmlTest {
     }
 
     @Test
+    fun `recognises the registration form and not the other pages`() {
+        assertTrue(TrottaHtml.isRegistrationForm(fixture("registrazione_form.html")))
+        assertFalse(TrottaHtml.isRegistrationForm(fixture("area_clienti.html")))
+        assertFalse(TrottaHtml.isRegistrationForm(fixture("password_dimenticata_form.html")))
+    }
+
+    @Test
+    fun `recognises the forgotten password form and not the other pages`() {
+        assertTrue(TrottaHtml.isPasswordForm(fixture("password_dimenticata_form.html")))
+        assertFalse(TrottaHtml.isPasswordForm(fixture("area_clienti.html")))
+        assertFalse(TrottaHtml.isPasswordForm(fixture("registrazione_form.html")))
+    }
+
+    @Test
+    fun `engine text keeps the page message and drops form fields and the privacy box`() {
+        val reset = TrottaHtml.engineText(fixture("password_dimenticata_form.html"))
+        assertTrue(reset!!.contains("Inserisci l'indirizzo con cui ti sei registrato"))
+
+        val registration = TrottaHtml.engineText(fixture("registrazione_form.html"))
+        assertTrue(registration!!.contains("Registrazione Utente"))
+        assertFalse("privacy text sits in a textarea", registration.contains("Titolare del Trattamento"))
+    }
+
+    @Test
+    fun `engine text reads a short confirmation between the engine markers`() {
+        // synthetic: the site's real answer to a successful registration was not captured
+        val html = """
+            <html><body><!-- ######## INIZIO ENGINE ######## -->
+            <div><h5>Registrazione completata.<br>Controlla la tua e-mail.</h5></div>
+            <!-- ######## FINE ENGINE ######## --></body></html>
+        """.trimIndent()
+        assertEquals("Registrazione completata. Controlla la tua e-mail.", TrottaHtml.engineText(html))
+        assertFalse(TrottaHtml.isRegistrationForm(html))
+        assertNull(TrottaHtml.engineText("<html><body>nothing here</body></html>"))
+    }
+
+    @Test
     fun `maps engine status strings`() {
         assertEquals(TicketStatus.NOT_ACTIVE, TicketStatus.from("NON ATTIVO"))
         assertEquals(TicketStatus.ACTIVE, TicketStatus.from("ATTIVO"))

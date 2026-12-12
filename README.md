@@ -10,6 +10,7 @@ Questa applicazione non è ufficiale e non ha alcun rapporto con Trotta Bus Serv
 - Scheda fermata con i prossimi passaggi divisi tra oggi e domani, il tempo mancante e gli orari per linea.
 - Elenco linee con numero di corse, giorni di servizio e stagione (invernale o estiva), più una scheda per linea con tutte le fermate e i relativi orari.
 - Biglietti: prenotazione, pagamento sulla pagina Nexi del gestore, borsellino, storico e validazione a bordo tramite il codice vettura.
+- Creazione dell'account e recupero della password direttamente dall'app: i dati vengono inviati al sito del gestore con gli stessi campi e le stesse regole della sua pagina di registrazione (password di almeno 8 caratteri con maiuscola, minuscola e numero).
 - Accesso ai biglietti con le credenziali di ticketonbus.trotta.it. La password si salva sul dispositivo, cifrata, solo se si spunta "Ricorda la password".
 
 ## Dati su fermate e linee

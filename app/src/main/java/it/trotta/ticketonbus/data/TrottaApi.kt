@@ -48,6 +48,54 @@ class TrottaApi(private val session: SessionStore) {
             account
         }
 
+    /**
+     * Creates a customer account on the site, with the same fields its own registration page
+     * sends. The site decides what happens next (it may ask for an e-mail confirmation).
+     */
+    suspend fun register(
+        tenant: Tenant,
+        firstName: String,
+        lastName: String,
+        email: String,
+        password: String,
+    ): SiteReply = withContext(Dispatchers.IO) {
+        val page = pageUrl(tenant, "registration")
+        get(page)
+        val fields = listOf(
+            "IDScheda" to "2", "IDMenu" to "0", "page" to "registration", "usermode" to "1", "pos" to "0",
+            "form_nome" to firstName.trim(),
+            "form_cognome" to lastName.trim(),
+            "form_email" to email.trim(),
+            "form_password" to password,
+            "form_password_confirm" to password,
+            "IDContatto" to "", "m" to "0", "IDsaveCliente" to "",
+        )
+        val html = post(engineUrl(tenant), page, fields)
+        val account = TrottaHtml.account(html)
+        if (account != null) session.lastEmail = email.trim()
+        SiteReply(
+            accepted = account != null || !TrottaHtml.isRegistrationForm(html),
+            text = TrottaHtml.engineText(html),
+            account = account,
+        )
+    }
+
+    /** Asks the site to e-mail a link for choosing a new password. */
+    suspend fun requestPasswordReset(tenant: Tenant, email: String): SiteReply =
+        withContext(Dispatchers.IO) {
+            val page = pageUrl(tenant, "password")
+            get(page)
+            val fields = listOf(
+                "IDScheda" to "2", "IDMenu" to "0", "page" to "password", "usermode" to "1", "pos" to "0",
+                "checkmail" to email.trim(), "scordato" to "",
+            )
+            val html = post(engineUrl(tenant), page, fields)
+            SiteReply(
+                accepted = !TrottaHtml.isPasswordForm(html),
+                text = TrottaHtml.engineText(html),
+            )
+        }
+
     suspend fun account(tenant: Tenant): Account? = withContext(Dispatchers.IO) {
         val html = get(pageUrl(tenant, "area_clienti"))
         if (!TrottaHtml.isLoggedIn(html)) null else TrottaHtml.account(html)

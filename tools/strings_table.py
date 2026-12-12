@@ -421,6 +421,125 @@ S.update({
                                 "Mémoriser le mot de passe", "Passwort merken", "Ține minte parola"),
 })
 
+S.update({
+    "login_create_account": ("Create an account", "Crea un account", "Crear una cuenta", "Créer un compte",
+                             "Konto erstellen", "Creează un cont"),
+    "login_forgot_password": ("Forgot your password?", "Password dimenticata?", "¿Olvidaste tu contraseña?",
+                              "Mot de passe oublié ?", "Passwort vergessen?", "Ai uitat parola?"),
+    "register_title": ("Create an account", "Crea un account", "Crear una cuenta", "Créer un compte",
+                       "Konto erstellen", "Creează un cont"),
+    "register_intro": (
+        "Create your Ticket on Bus account to buy and validate tickets. The account is created on the "
+        "operator's site, ticketonbus.trotta.it, not by this app.",
+        "Crea il tuo account Ticket on Bus per acquistare e validare i biglietti. L'account viene creato sul "
+        "sito del gestore, ticketonbus.trotta.it, non da questa app.",
+        "Crea tu cuenta de Ticket on Bus para comprar y validar billetes. La cuenta se crea en el sitio del "
+        "operador, ticketonbus.trotta.it, no en esta app.",
+        "Créez votre compte Ticket on Bus pour acheter et valider vos billets. Le compte est créé sur le site "
+        "de l'exploitant, ticketonbus.trotta.it, pas par cette application.",
+        "Erstelle dein Ticket-on-Bus-Konto, um Tickets zu kaufen und zu entwerten. Das Konto wird auf der "
+        "Website des Betreibers, ticketonbus.trotta.it, angelegt, nicht von dieser App.",
+        "Creează-ți contul Ticket on Bus pentru a cumpăra și valida bilete. Contul se creează pe site-ul "
+        "operatorului, ticketonbus.trotta.it, nu prin această aplicație."),
+    "field_first_name": ("First name", "Nome", "Nombre", "Prénom", "Vorname", "Prenume"),
+    "field_last_name": ("Last name", "Cognome", "Apellidos", "Nom", "Nachname", "Nume"),
+    "field_password_confirm": ("Confirm password", "Conferma password", "Confirmar contraseña",
+                               "Confirmer le mot de passe", "Passwort bestätigen", "Confirmă parola"),
+    "action_register": ("Create account", "Crea account", "Crear cuenta", "Créer le compte",
+                        "Konto erstellen", "Creează contul"),
+    "password_rules": (
+        "At least 8 characters, with a capital letter, a lowercase letter and a number.",
+        "Almeno 8 caratteri, con una maiuscola, una minuscola e un numero.",
+        "Al menos 8 caracteres, con una mayúscula, una minúscula y un número.",
+        "Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre.",
+        "Mindestens 8 Zeichen mit einem Großbuchstaben, einem Kleinbuchstaben und einer Zahl.",
+        "Cel puțin 8 caractere, cu o literă mare, o literă mică și o cifră."),
+    "error_field_required": ("Required.", "Campo obbligatorio.", "Obligatorio.", "Obligatoire.",
+                             "Pflichtfeld.", "Câmp obligatoriu."),
+    "error_email_invalid": ("Enter a valid e-mail address.", "Inserisci un indirizzo e-mail valido.",
+                            "Introduce un correo electrónico válido.", "Saisissez une adresse e-mail valide.",
+                            "Gib eine gültige E-Mail-Adresse ein.", "Introdu o adresă de e-mail validă."),
+    "error_password_invalid": ("The password does not meet the requirements.",
+                               "La password non rispetta i requisiti.",
+                               "La contraseña no cumple los requisitos.",
+                               "Le mot de passe ne respecte pas les exigences.",
+                               "Das Passwort erfüllt die Anforderungen nicht.",
+                               "Parola nu respectă cerințele."),
+    "error_password_mismatch": ("The passwords do not match.", "Le password non coincidono.",
+                                "Las contraseñas no coinciden.", "Les mots de passe ne correspondent pas.",
+                                "Die Passwörter stimmen nicht überein.", "Parolele nu coincid."),
+    "register_privacy_note": (
+        "By creating an account you accept the operator's privacy notice. Your data goes to Trotta Bus "
+        "Services S.p.A., not to the app's developer.",
+        "Creando l'account accetti l'informativa privacy del gestore. I tuoi dati vanno a Trotta Bus Services "
+        "S.p.A., non allo sviluppatore dell'app.",
+        "Al crear la cuenta aceptas la política de privacidad del operador. Tus datos van a Trotta Bus "
+        "Services S.p.A., no al desarrollador de la app.",
+        "En créant le compte, vous acceptez la politique de confidentialité de l'exploitant. Vos données vont "
+        "à Trotta Bus Services S.p.A., pas au développeur de l'application.",
+        "Mit der Kontoerstellung akzeptierst du die Datenschutzerklärung des Betreibers. Deine Daten gehen an "
+        "Trotta Bus Services S.p.A., nicht an den Entwickler der App.",
+        "Creând contul accepți politica de confidențialitate a operatorului. Datele tale merg la Trotta Bus "
+        "Services S.p.A., nu la dezvoltatorul aplicației."),
+    "action_read_privacy": ("Read the privacy notice", "Leggi l'informativa privacy",
+                            "Leer la política de privacidad", "Lire la politique de confidentialité",
+                            "Datenschutzerklärung lesen", "Citește politica de confidențialitate"),
+    "msg_register_sent": (
+        "Registration sent. If the site asks you to confirm by e-mail, do it, then sign in.",
+        "Registrazione inviata. Se il sito chiede di confermare via e-mail, fallo e poi accedi.",
+        "Registro enviado. Si el sitio pide confirmarlo por correo, hazlo y luego inicia sesión.",
+        "Inscription envoyée. Si le site demande une confirmation par e-mail, faites-la, puis connectez-vous.",
+        "Registrierung gesendet. Verlangt die Website eine Bestätigung per E-Mail, bestätige sie und melde "
+        "dich dann an.",
+        "Înregistrare trimisă. Dacă site-ul cere confirmarea prin e-mail, fă-o, apoi autentifică-te."),
+    "msg_register_failed": (
+        "The site did not accept the registration. Check that the e-mail is not already registered and that "
+        "the password meets the requirements.",
+        "Il sito non ha accettato la registrazione. Controlla che l'e-mail non sia già registrata e che la "
+        "password rispetti i requisiti.",
+        "El sitio no aceptó el registro. Comprueba que el correo no esté ya registrado y que la contraseña "
+        "cumpla los requisitos.",
+        "Le site n'a pas accepté l'inscription. Vérifiez que l'e-mail n'est pas déjà utilisé et que le mot de "
+        "passe respecte les exigences.",
+        "Die Website hat die Registrierung nicht akzeptiert. Prüfe, ob die E-Mail schon registriert ist und "
+        "das Passwort die Anforderungen erfüllt.",
+        "Site-ul nu a acceptat înregistrarea. Verifică dacă e-mailul nu este deja folosit și dacă parola "
+        "respectă cerințele."),
+    "reset_title": ("Reset password", "Reimposta la password", "Restablecer la contraseña",
+                    "Réinitialiser le mot de passe", "Passwort zurücksetzen", "Resetează parola"),
+    "reset_intro": (
+        "Enter the e-mail you registered with. The site will send you a link to choose a new password.",
+        "Inserisci l'e-mail con cui ti sei registrato. Il sito ti invierà un collegamento per scegliere una "
+        "nuova password.",
+        "Introduce el correo con el que te registraste. El sitio te enviará un enlace para elegir una nueva "
+        "contraseña.",
+        "Saisissez l'e-mail avec lequel vous vous êtes inscrit. Le site vous enverra un lien pour choisir un "
+        "nouveau mot de passe.",
+        "Gib die E-Mail-Adresse ein, mit der du dich registriert hast. Die Website sendet dir einen Link zum "
+        "Festlegen eines neuen Passworts.",
+        "Introdu e-mailul cu care te-ai înregistrat. Site-ul îți va trimite un link pentru a alege o parolă "
+        "nouă."),
+    "action_send_reset_link": ("Send the link", "Invia il collegamento", "Enviar el enlace", "Envoyer le lien",
+                               "Link senden", "Trimite linkul"),
+    "msg_reset_sent": (
+        "If the address is registered, you will receive an e-mail with the link to choose a new password.",
+        "Se l'indirizzo è registrato, riceverai un'e-mail con il collegamento per scegliere una nuova "
+        "password.",
+        "Si la dirección está registrada, recibirás un correo con el enlace para elegir una nueva contraseña.",
+        "Si l'adresse est enregistrée, vous recevrez un e-mail avec le lien pour choisir un nouveau mot de "
+        "passe.",
+        "Ist die Adresse registriert, erhältst du eine E-Mail mit dem Link zum Festlegen eines neuen "
+        "Passworts.",
+        "Dacă adresa este înregistrată, vei primi un e-mail cu linkul pentru a alege o parolă nouă."),
+    "msg_reset_failed": (
+        "The site did not accept the request. Check the e-mail address and try again.",
+        "Il sito non ha accettato la richiesta. Controlla l'indirizzo e-mail e riprova.",
+        "El sitio no aceptó la solicitud. Comprueba el correo e inténtalo de nuevo.",
+        "Le site n'a pas accepté la demande. Vérifiez l'adresse e-mail et réessayez.",
+        "Die Website hat die Anfrage nicht akzeptiert. Prüfe die E-Mail-Adresse und versuche es erneut.",
+        "Site-ul nu a acceptat cererea. Verifică adresa de e-mail și încearcă din nou."),
+})
+
 P = {
     "n_tickets": (
         ("%1$d ticket", "%1$d tickets"), ("%1$d ticket", "%1$d ticket"), ("%1$d billete", "%1$d billetes"),

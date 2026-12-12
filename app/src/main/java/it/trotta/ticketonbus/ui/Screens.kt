@@ -151,6 +151,8 @@ fun TicketOnBusApp(
                 if (screen == null) return@AnimatedContent
                 when (screen) {
                     Screen.LOGIN -> LoginScreen(state, vm, onOpenUrl)
+                    Screen.REGISTER -> RegisterScreen(state, vm, onOpenUrl)
+                    Screen.RESET -> ResetPasswordScreen(state, vm)
                     Screen.HOME -> HomeScreen(state, vm, onOpenUrl)
                     Screen.BUY -> BuyScreen(state, vm, onOpenUrl)
                     Screen.WALLET -> WalletScreen(state, vm, onOpenUrl)
@@ -310,6 +312,13 @@ private fun LoginScreen(state: UiState, vm: AppViewModel, onOpenUrl: (String) ->
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.action_sign_in))
+            }
+
+            TextButton(onClick = { vm.go(Screen.RESET) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.login_forgot_password))
+            }
+            TrottaOutlineButton(onClick = { vm.go(Screen.REGISTER) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.login_create_account))
             }
 
             WarningBanner(stringResource(R.string.login_privacy))

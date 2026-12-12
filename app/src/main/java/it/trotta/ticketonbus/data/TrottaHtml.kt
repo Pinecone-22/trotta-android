@@ -54,6 +54,24 @@ internal object TrottaHtml {
 
     fun activationConfirmed(html: String): Boolean = ACTIVATION_OK.containsMatchIn(html)
 
+    /** The visible text the site printed inside its content area, without form fields. */
+    fun engineText(html: String): String? {
+        val marker = html.indexOf("INIZIO ENGINE")
+        if (marker < 0) return null
+        val start = html.indexOf("-->", marker).takeIf { it >= 0 }?.plus(3) ?: return null
+        val endMarker = html.indexOf("FINE ENGINE", start)
+        val end = if (endMarker >= 0) html.lastIndexOf("<!--", endMarker).takeIf { it > start } ?: endMarker else html.length
+        val doc = Jsoup.parseBodyFragment(html.substring(start, end))
+        doc.select("script, style, input, textarea").remove()
+        return doc.text().replace(WHITESPACE, " ").trim().takeIf { it.isNotEmpty() }
+    }
+
+    /** True when the page is the registration form itself, i.e. the site did not accept it. */
+    fun isRegistrationForm(html: String): Boolean = html.contains("name=\"form_nome\"")
+
+    /** True when the page is the "forgotten password" form itself. */
+    fun isPasswordForm(html: String): Boolean = html.contains("name=\"checkmail\"")
+
     fun tickets(html: String): List<Ticket> = fragments(html).mapNotNull(::parseTicket)
 
     fun cart(html: String): List<CartItem> = fragments(html).mapNotNull(::parseCart)

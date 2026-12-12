@@ -97,4 +97,11 @@ data class CartItem(
  * [message] is the fallback text; when [messageRes] is set the UI shows that translated string
  * instead. Text that comes from the operator's site is passed through as-is, in Italian.
  */
+/**
+ * What the site said back after a registration or password-reset form. [accepted] is false when
+ * it showed the same form again; [text] is whatever message the site printed, in Italian;
+ * [account] is set if the site signed the user in straight away.
+ */
+data class SiteReply(val accepted: Boolean, val text: String?, val account: Account? = null)
+
 class TrottaException(message: String, @StringRes val messageRes: Int? = null) : Exception(message)
